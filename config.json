@@ -1,0 +1,72 @@
+{
+  "_nota": "Parámetros del modelo. Salvo longitudes y afluencia (archivos *_stc.py), todo es supuesto.",
+  "velocidad_kmh": 42.0,
+  "dwell_base_s": 22.0,
+  "hub_dwell": 0.15,
+  "centro": [
+    "Zócalo/Tenochtitlan",
+    "Hidalgo",
+    "Bellas Artes",
+    "Pino Suárez",
+    "Balderas",
+    "Salto del Agua"
+  ],
+  "no_lineal": {
+    "_nota": "Penalizaciones convexas en c^2 (parada, abordaje, caminata) y lineal en la marcha. Calibrado para que el pico AM sea ~9% más lento que el valle en promedio; sin datos de tiempos reales de pico. c = qué tan lleno llega el tren.",
+    "kappa_parada": 2.0,
+    "rho_marcha": 0.25,
+    "kappa_abordar": 6.0,
+    "beta_transbordo": 2.0
+  },
+  "lluvia": {
+    "_nota": "Reducción de velocidad en tramos de superficie o elevados cuando llueve.",
+    "alpha": 0.3
+  },
+  "headway_pico_min": {
+    "1": 2.2,
+    "2": 2.3,
+    "3": 2.3,
+    "4": 5.0,
+    "5": 3.5,
+    "6": 4.5,
+    "7": 3.0,
+    "8": 2.8,
+    "9": 2.8,
+    "A": 2.8,
+    "B": 2.8,
+    "12": 3.2
+  },
+  "_nota_periodos": "phi = fracción del flujo que va hacia el centro. demanda: pico PM 0.9 porque el regreso se reparte en más tiempo (supuesto).",
+  "periodos": {
+    "pico_am": {
+      "horario": "06-08",
+      "phi": 0.8,
+      "demanda": 1.0,
+      "headway_mult": 1.0,
+      "sigma_arista": 0.15,
+      "sigma_linea": 0.1,
+      "p_inc": 0.15,
+      "media_inc_min": 5.0
+    },
+    "valle": {
+      "horario": "14-16",
+      "phi": 0.5,
+      "demanda": 0.6,
+      "headway_mult": 1.7,
+      "sigma_arista": 0.07,
+      "sigma_linea": 0.04,
+      "p_inc": 0.05,
+      "media_inc_min": 3.0
+    },
+    "pico_pm": {
+      "horario": "18-20",
+      "phi": 0.2,
+      "demanda": 0.9,
+      "headway_mult": 1.0,
+      "sigma_arista": 0.15,
+      "sigma_linea": 0.1,
+      "p_inc": 0.15,
+      "media_inc_min": 5.0
+    }
+  }
+}

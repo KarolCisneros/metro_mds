@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa MDS Metro CDMX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: herramienta de análisis para un proyecto de MDS
+   IDEA el diagrama de líneas del Metro, redibujado en minutos en vez de kilómetros, junto al mapa real
+   PICTURE el mapa MDS con zoom; el mapa real como fantasma o en panel gemelo; vectores real -> minutos
+   COLOUR blanco / noche #0e1116, tinta negra, colores de línea; rojo y azul solo para el cambio
+   TYPE Figtree 800 para títulos y cifras + Figtree
+   LAYOUT laptop: cifras explicadas arriba, mapa grande a la izquierda, controles a la derecha; teléfono: título, cifras, mapa, controles */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f5);--mute:light-dark(#5c6470,#9aa3ae);--rule:light-dark(#e3e6ea,#262c35);--panel:light-dark(#f5f6f8,#161b22);--ghost:light-dark(#c3c9d2,#3d4652);--up:light-dark(#d1342f,#ff6b5e);--down:light-dark(#1f63d6,#6aa6ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+.band{padding:clamp(18px,3vw,36px) max(4vw,16px)}
+.wrap{max-width:1360px;margin:0 auto}
+button,input{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:16px 36px;align-items:end;padding-bottom:16px;border-bottom:3px solid var(--ink)}
+@media(max-width:980px){.top{grid-template-columns:minmax(0,1fr)}}
+.top h1{font-size:clamp(30px,4vw,44px);text-wrap:balance}
+.top p{margin:8px 0 0;color:var(--mute);max-width:60ch}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 22px}
+@media(max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi b{display:block;font-size:clamp(22px,2.4vw,30px);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi .l{display:block;font-weight:600;font-size:14px;line-height:1.25}
+.kpi .e{display:block;font-size:13px;color:var(--mute);line-height:1.3;margin-top:2px}
+.base{grid-column:1/-1;font-size:13px;color:var(--mute);margin:0}
+.base b{color:var(--ink)}
+</style>
+<header class="band wrap" style="padding-bottom:0">
+  <div class="top">
+    <div>
+      <h1>El Metro en minutos</h1>
+      <p>Mapa MDS de las 163 estaciones: la distancia entre dos puntos aproxima el tiempo de viaje entre ellas. Compáralo con el mapa real y mueve los controles para ver cómo la red se estira o se deforma.</p>
+    </div>
+    <div class="kpis" aria-live="polite">
+      <div class="kpi"><b id="k-fac">–</b><span class="l">Tamaño del mapa</span><span class="e" id="e-fac">frente al valle base</span></div>
+      <div class="kpi"><b id="k-t">–</b><span class="l">Viaje promedio</span><span class="e" id="e-t">entre dos estaciones cualesquiera</span></div>
+      <div class="kpi"><b id="k-st">–</b><span class="l">Error del dibujo 2D</span><span class="e" id="e-st">Stress-1: menos de 0.10 es bueno, más de 0.20 es pobre</span></div>
+      <div class="kpi"><b id="k-as">–</b><span class="l">Ida contra vuelta</span><span class="e" id="e-as">asimetría ‖K‖/‖D‖</span></div>
+      <p class="base"><b>Valle base</b> = 14–16 h, demanda ×1, sin lluvia, sin saturación extra ni cierres. Todas las comparaciones de esta página son contra ese escenario.</p>
+    </div>
+  </div>
+</header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+@media(max-width:980px){.main{grid-template-columns:minmax(0,1fr)}}
+.mapbox{position:relative;border:1px solid var(--rule);border-radius:10px;background:var(--bg);overflow:hidden}
+.maps{display:grid;grid-template-columns:minmax(0,1fr)}
+.maps.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fig{position:relative;height:clamp(360px,calc(100vh - 290px),720px)}
+.maps.dos .fig{height:clamp(340px,calc(100vh - 290px),640px)}
+/* el mapa se queda a la vista mientras se recorren los controles */
+@media(min-width:981px){.pegado{position:sticky;top:10px;align-self:start}}
+@media(max-width:980px){
+.pegado{position:sticky;top:0;z-index:5;margin-inline:calc(-1 * max(4vw,16px));background:var(--bg);padding:6px max(4vw,16px) 0;box-shadow:0 6px 10px -8px rgba(0,0,0,.35)}
+.mapbox{border-radius:8px}
+.fig,.maps.dos .fig{height:min(42vh,360px)}
+.maps.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.maps.dos .fig+.fig{border-top:0;border-left:1px solid var(--rule)}
+.tools{padding:4px 6px}.tools span:not(.busy){display:none}.zoom button{min-width:36px;height:36px}
+.legend{padding:4px 10px;font-size:12px}.ramp{width:80px}
+.tag{font-size:12px!important;padding:1px 6px!important}.tag small{display:none!important}
+.info{position:absolute;left:8px;right:8px;bottom:36px;min-height:0;padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:color-mix(in srgb,var(--bg) 94%,transparent);font-size:13px;display:none;z-index:3}
+.info.on{display:block}.info .n{font-size:15px}.info .grid{grid-template-columns:minmax(0,1fr)}
+}
+.maps.dos .fig+.fig{border-left:1px solid var(--rule)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;cursor:grab;user-select:none}
+.fig svg.drag{cursor:grabbing}
+.tag{position:absolute;left:10px;top:8px;font-size:14px;font-weight:800;background:color-mix(in srgb,var(--bg) 94%,transparent);z-index:1;padding:2px 8px;border-radius:6px;pointer-events:none}
+.tag small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 10px;border-bottom:1px solid var(--rule)}
+.zoom{display:flex;gap:4px}
+.tools span{font-size:13px;color:var(--mute);flex:1 1 220px}
+.tools .busy{flex:0 0 auto}
+.zoom button{min-width:40px;height:40px;padding:0 10px;border-radius:8px;border:1px solid var(--rule);background:color-mix(in srgb,var(--panel) 92%,transparent);cursor:pointer;font-weight:800}
+.zoom button:focus-visible{outline:2px solid var(--down);outline-offset:2px}
+.busy{margin-left:auto;font-size:13px;color:var(--mute);opacity:0;transition:opacity .2s}
+.busy.on{opacity:1}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 14px;border-top:1px solid var(--rule);font-size:13px;color:var(--mute)}
+.ramp{width:140px;height:10px;border-radius:5px}
+.info{min-height:72px;padding:12px 14px;border-top:1px solid var(--rule);font-size:15px}
+.info .n{font-weight:800;font-size:18px}
+.info .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:2px 18px;margin-top:4px}
+.info b{white-space:nowrap}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:2px}
+</style>
+<main class="band wrap" style="padding-top:20px">
+  <div class="main">
+    <section class="pegado">
+      <div class="mapbox">
+        <div class="tools">
+          <div class="zoom" aria-label="Zoom">
+            <button id="zin" title="Acercar" aria-label="Acercar">+</button>
+            <button id="zout" title="Alejar" aria-label="Alejar">−</button>
+            <button id="zcen" title="Acercar al centro">Centro</button>
+            <button id="zfit" title="Ver toda la red">Ajustar</button>
+          </div>
+          <span>Rueda, arrastre o pellizco para acercar y mover; al acercarte aparecen los nombres.</span>
+          <span class="busy" id="busy">calculando…</span>
+        </div>
+        <div class="maps" id="maps">
+          <div class="fig"><svg id="svgA" role="img" aria-label="Mapa"></svg><span class="tag" id="tagA"></span></div>
+          <div class="fig" id="figB" hidden><svg id="svgB" role="img" aria-label="Mapa"></svg><span class="tag" id="tagB"></span></div>
+        </div>
+        <div class="legend" id="legend"></div>
+        <div class="info" id="info"></div>
+      </div>
+    </section>
+
+<style>
+.ctl{display:grid;gap:18px}
+.ctl h2{font-size:15px;letter-spacing:0;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.chip,.preset{min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--rule);background:var(--panel);cursor:pointer;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg button:focus-visible,.chip:focus-visible,.preset:focus-visible,input:focus-visible{outline:2px solid var(--down);outline-offset:2px}
+.chips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.chip{padding:4px 0;font-weight:800;position:relative;border-width:2px}
+.chip[aria-pressed=true]{color:#fff;border-color:transparent}
+.chip small{position:absolute;right:3px;top:0;font-size:11px;font-weight:600}
+.chip.x[aria-pressed=true]{background:repeating-linear-gradient(45deg,var(--panel) 0 5px,var(--ghost) 5px 10px)!important;color:var(--ink);text-decoration:line-through}
+.row{display:flex;align-items:center;gap:10px}
+.row label{flex:1}
+.row output{font-weight:800;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
+input[type=range]{width:100%;accent-color:var(--ink);height:28px}
+.sw{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer}
+.sw input{width:20px;height:20px;accent-color:var(--ink);flex:none}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+.presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.preset{text-align:left;font-size:14px;line-height:1.25}
+.preset.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+</style>
+    <aside class="ctl" aria-label="Controles">
+      <div>
+        <h2>Vista</h2>
+        <div class="seg" id="vista">
+          <button data-v="real" aria-pressed="true">Mapa real vs. minutos</button>
+          <button data-v="smacof" aria-pressed="false">Solo minutos</button>
+          <button data-v="comparar" aria-pressed="false">SMACOF vs. clásico</button>
+        </div>
+        <h2 style="margin-top:14px">Fondo de referencia</h2>
+        <div class="seg" id="fondo">
+          <button data-v="real" aria-pressed="false">Mapa real</button>
+          <button data-v="base" aria-pressed="false">Valle base</button>
+          <button data-v="no" aria-pressed="true">Ninguno</button>
+        </div>
+        <p class="hint">Superpone, punteado, el mapa real (llevado a minutos) o el del valle base sobre el mapa en minutos. Útil sobre todo en “Solo minutos”.</p>
+        <label class="sw"><input type="checkbox" id="vectores" checked> Vectores del fondo a la posición actual</label>
+      </div>
+      <div>
+        <h2>Escenarios rápidos</h2>
+        <div class="presets" id="presets"></div>
+      </div>
+      <div>
+        <h2>Horario</h2>
+        <div class="seg" id="periodo">
+          <button data-v="valle" aria-pressed="true">Valle 14–16</button>
+          <button data-v="pico_am" aria-pressed="false">Pico AM 6–8</button>
+          <button data-v="pico_pm" aria-pressed="false">Pico PM 18–20</button>
+        </div>
+        <div class="row" style="margin-top:10px"><label for="dem">Demanda global</label><output id="demo">×1.00</output></div>
+        <input id="dem" type="range" min="0" max="1.5" step="0.05" value="1">
+      </div>
+      <div>
+        <h2>Lluvia</h2>
+        <label class="sw"><input type="checkbox" id="lluvia"> Llueve: tramos de superficie y elevados más lentos</label>
+        <div class="row"><label for="alpha">Reducción de velocidad α</label><output id="alphao">30%</output></div>
+        <input id="alpha" type="range" min="0.25" max="0.5" step="0.01" value="0.3">
+      </div>
+      <div>
+        <h2>Saturar líneas</h2>
+        <div class="chips" id="satChips"></div>
+        <div class="row" style="margin-top:10px"><label for="sig">Saturación extra σ de las líneas marcadas</label><output id="sigo">0.00</output></div>
+        <input id="sig" type="range" min="0" max="1" step="0.05" value="0">
+        <p class="hint">Marca una o varias líneas y mueve σ: con σ = 1 sus trenes van llenos.</p>
+      </div>
+      <div>
+        <h2>Cerrar líneas</h2>
+        <div class="chips" id="cieChips"></div>
+        <p class="hint">Las estaciones que solo tienen esa línea salen del mapa.</p>
+      </div>
+      <div>
+        <h2>Color de las estaciones</h2>
+        <div class="seg" id="color">
+          <button data-v="cambio" aria-pressed="true">Tiempo vs. valle base</button>
+          <button data-v="forma" aria-pressed="false">Cambio de forma</button>
+          <button data-v="asim" aria-pressed="false">Ida vs. vuelta</button>
+          <button data-v="linea" aria-pressed="false">Línea</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<style>
+.below{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;border-top:1px solid var(--rule)}
+@media(max-width:900px){.below{grid-template-columns:minmax(0,1fr)}}
+.below h2{font-size:20px;margin-bottom:10px}
+.mt{width:100%;border-collapse:collapse;font-size:15px}
+.mt td{padding:7px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.mt td small{display:block;color:var(--mute);font-size:13px}
+.mt td+td{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:12px}
+.top3 ol{margin:0;padding-left:1.3em}
+.top3 li{padding:4px 0}
+.top3 li span{color:var(--mute);white-space:nowrap}
+.notes{font-size:15px;color:var(--mute)}
+.notes p{margin:0 0 10px}
+.notes b{color:var(--ink)}
+</style>
+<section class="band wrap">
+  <div class="below">
+    <div>
+      <h2>Métricas del escenario</h2>
+      <table class="mt"><tbody id="mtab"></tbody></table>
+    </div>
+    <div class="top3">
+      <h2>Dónde pega más</h2>
+      <p style="margin:0 0 4px;font-weight:600">Mayor aumento del viaje promedio vs. valle base</p>
+      <ol id="topT"></ol>
+      <p style="margin:12px 0 4px;font-weight:600">Mayor cambio de forma (ya sin el estiramiento global)</p>
+      <ol id="topF"></ol>
+      <p style="margin:12px 0 4px;font-weight:600">Más lejos de donde el mapa real las pondría</p>
+      <ol id="topR"></ol>
+    </div>
+    <div class="notes">
+      <h2 style="color:var(--ink)">Cómo leerlo</h2>
+      <p><b>Mapa real vs. minutos.</b> A la izquierda, la geografía en km. A la derecha, el mapa MDS en minutos. Las dos usan la misma orientación; el mapa real se escaló para que 1 km ocupe lo que vale en minutos en promedio.</p>
+      <p><b>Vectores.</b> Van de la posición de referencia (real o valle base) a la posición en minutos. Un vector largo indica una estación más lejos o más cerca, en tiempo, de lo que su ubicación sugiere.</p>
+      <p><b>Zoom.</b> Rueda del ratón, arrastrar, pellizcar o los botones. Al acercarte aparecen los nombres.</p>
+      <p>Tiempos simulados con el modelo determinista del proyecto: distancias y afluencia del STC; velocidades, esperas, lluvia y saturación son supuestos.</p>
+    </div>
+  </div>
+</section>
+
+<script src="motor.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const pct = v => (v >= 0 ? "+" : "−") + Math.abs(v * 100).toFixed(1) + "%";
+const COLOR = {"1":"#e9358b","2":"#0a5cc5","3":"#a99a12","4":"#5fb3a8","5":"#f2c500","6":"#d9261c","7":"#ec7a16","8":"#00924a","9":"#6b3e2e","A":"#8e2b8c","B":"#8a9a8f","12":"#b39b46"};
+const LINEAS = ["1","2","3","4","5","6","7","8","9","A","B","12"];
+const ETIQ = ["Pantitlán","Tacubaya","Hidalgo","Indios Verdes","Universidad","Tláhuac","La Paz","Ciudad Azteca","Observatorio","Cuatro Caminos","Tasqueña","El Rosario","Constitución de 1917","Politécnico","Martín Carrera","Barranca del Muerto","Buenavista","Mixcoac","Chabacano","Zócalo/Tenochtitlan"];
+const PRESETS = [
+  {id:"base", t:"Valle base", s:{periodo:"valle"}},
+  {id:"am", t:"Hora pico AM: carga al centro", s:{periodo:"pico_am"}},
+  {id:"pm", t:"Hora pico PM: regreso", s:{periodo:"pico_pm"}},
+  {id:"lluvia", t:"Día de lluvia en pico AM", s:{periodo:"pico_am", lluvia:1}},
+  {id:"colapso", t:"Colapso en Líneas 1 y 3", s:{periodo:"pico_am", sigma:{"1":1,"3":1}, sel:["1","3"]}},
+  {id:"cierre", t:"Cierre de la Línea B", s:{periodo:"valle", cierres:["B"]}},
+];
+
+let R = null, base = null, cur = null, shown = null, anim = 0, pend = false;
+const view = {z:1, cx:0, cy:0};
+const nuevo = () => ({periodo:"valle", demanda:1, lluvia:0, alpha:0.3, sigma:{}, sel:[], cierres:[], vista:"real", fondo:"no", color:"cambio", vectores:true, hover:-1, preset:null});
+let st = nuevo();
+
+// ---------------------------------------------------------------- cálculo
+function calcular(e) {
+  R.config.lluvia.alpha = st.alpha;
+  const {D, activa} = Motor.matrizTiempos(R, e);
+  const idx = []; for (let i = 0; i < R.nEst; i++) if (activa[i]) idx.push(i);
+  const n = idx.length, Dsub = Motor.sub(D, R.nEst, idx);
+  const {S, K} = Motor.simetrica(Dsub, n);
+  const cl = Motor.mdsClasico(S, n), sm = Motor.smacof(S, n, cl.X);
+  let nk = 0, nd = 0; for (let i = 0; i < n * n; i++) { nk += K[i] * K[i]; nd += Dsub[i] * Dsub[i]; }
+  const media = new Float64Array(n), asim = new Float64Array(n); let tm = 0;
+  for (let i = 0; i < n; i++) { let s = 0, a = 0; for (let j = 0; j < n; j++) { s += S[i * n + j]; a += K[i * n + j]; } media[i] = s / (n - 1); asim[i] = a / n; tm += s; }
+  return {idx, n, S, Xs:sm.X, Xc:cl.X, stS:Motor.stress1(S, sm.X, n), stC:Motor.stress1(S, cl.X, n),
+          var2:cl.varianza2, eta:cl.eta, asimN:Math.sqrt(nk / nd), media, asim, tm:tm / (n * (n - 1))};
+}
+const pares = (arr, idx) => { const A = new Float64Array(2 * idx.length); idx.forEach((g, k) => { A[2 * k] = arr[2 * g]; A[2 * k + 1] = arr[2 * g + 1]; }); return A; };
+function alinear(X, idx) {      // con la base, sin escala; residuo por estación ya sin escala
+  const A = pares(base.ref, idx), p = Motor.procrustes(A, X, idx.length), res = new Float64Array(idx.length);
+  for (let k = 0; k < idx.length; k++) res[k] = Math.hypot(p.Bsc[2 * k] - A[2 * k], p.Bsc[2 * k + 1] - A[2 * k + 1]);
+  return {P:p.Brot, factor:p.factor, disp:p.disparidad, res};
+}
+function inicializar() {
+  const b = calcular({periodo:"valle", demanda:1, lluvia:0, sigma:{}, cierres:[]});
+  const G = new Float64Array(2 * R.nEst); R.estaciones.forEach((e, i) => { G[2 * i] = e.x; G[2 * i + 1] = e.y; });
+  const p = Motor.procrustes(pares(G, b.idx), b.Xs, b.n);          // orienta la base como la geografía, sin escalar
+  const ref = new Float64Array(2 * R.nEst); b.idx.forEach((g, k) => { ref[2 * g] = p.Brot[2 * k]; ref[2 * g + 1] = p.Brot[2 * k + 1]; });
+  const q = Motor.procrustes(ref, G, R.nEst);                       // mapa real llevado a minutos (traslación + escala)
+  const media = new Float64Array(R.nEst); b.idx.forEach((g, k) => media[g] = b.media[k]);
+  base = {ref, geo:q.Bsc, minKm:1 / q.factor, dispGeo:q.disparidad, media, S:b.S, tm:b.tm, stS:b.stS};
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  for (const A of [ref, base.geo]) for (let i = 0; i < R.nEst; i++) { x0 = Math.min(x0, A[2*i]); x1 = Math.max(x1, A[2*i]); y0 = Math.min(y0, A[2*i+1]); y1 = Math.max(y1, A[2*i+1]); }
+  base.caja = [x0, x1, y0, y1];
+  ajustar();
+}
+function actualizar() {
+  if (pend) return; pend = true; $("busy").classList.add("on");
+  requestAnimationFrame(() => setTimeout(() => {
+    pend = false;
+    const r = calcular({periodo:st.periodo, demanda:st.demanda, lluvia:st.lluvia, sigma:Object.assign({}, st.sigma), cierres:st.cierres.slice()});
+    r.as = alinear(r.Xs, r.idx); r.ac = alinear(r.Xc, r.idx);
+    r.cambio = new Float64Array(r.n); r.media0 = new Float64Array(r.n); r.dReal = new Float64Array(r.n);
+    for (let a = 0; a < r.n; a++) { let s0 = 0; const ga = r.idx[a];
+      for (let b = 0; b < r.n; b++) s0 += base.S[ga * R.nEst + r.idx[b]];
+      r.media0[a] = s0 / (r.n - 1); r.cambio[a] = r.media[a] / r.media0[a] - 1;
+      r.dReal[a] = Math.hypot(r.as.P[2 * a] - base.geo[2 * ga], r.as.P[2 * a + 1] - base.geo[2 * ga + 1]); }
+    const g = Motor.procrustes(pares(base.geo, r.idx), r.Xs, r.n); r.dispGeo = g.disparidad;
+    cur = r; $("busy").classList.remove("on");
+    animar(); tablas();
+  }, 0));
+}
+
+// ---------------------------------------------------------------- vista: zoom y desplazamiento
+function ajustar() { const c = base.caja; view.z = 1; view.cx = (c[0] + c[1]) / 2; view.cy = (c[2] + c[3]) / 2; }
+function escalaBase(W, H) { const c = base.caja, w = (c[1] - c[0]) * 1.08, h = (c[3] - c[2]) * 1.08; return Math.min((W - 24) / w, (H - 60) / h); }
+function zoomEn(f, px, py, svg) {
+  const W = svg.clientWidth, H = svg.clientHeight, s = escalaBase(W, H) * view.z;
+  const dx = (px - W / 2) / s, dy = -(py - H / 2) / s;
+  const z = Math.max(0.6, Math.min(12, view.z * f)), k = view.z / z;
+  view.cx += dx * (1 - k); view.cy += dy * (1 - k); view.z = z; dibujar();
+}
+
+// ---------------------------------------------------------------- dibujo
+function animar() {
+  const obj = {s:new Map(), c:new Map()};
+  cur.idx.forEach((g, k) => { obj.s.set(g, [cur.as.P[2*k], cur.as.P[2*k+1]]); obj.c.set(g, [cur.ac.P[2*k], cur.ac.P[2*k+1]]); });
+  const desde = shown || obj, t0 = performance.now(), dur = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 320;
+  cancelAnimationFrame(anim);
+  const paso = now => {
+    const u = dur ? Math.min(1, (now - t0) / dur) : 1, e = u < .5 ? 2 * u * u : 1 - ((-2 * u + 2) ** 2) / 2;
+    const mez = k => { const m = new Map(); for (const [g, p] of obj[k]) { const q = desde[k].get(g) || [base.ref[2*g], base.ref[2*g+1]]; m.set(g, [q[0] + (p[0] - q[0]) * e, q[1] + (p[1] - q[1]) * e]); } return m; };
+    shown = {s:mez("s"), c:mez("c")}; dibujar();
+    if (u < 1) anim = requestAnimationFrame(paso);
+  };
+  anim = requestAnimationFrame(paso);
+}
+function div(v, lim) { const t = Math.max(-1, Math.min(1, v / lim)), c = t >= 0 ? "--up" : "--down";
+  return `color-mix(in srgb,var(${c}) ${Math.round(Math.abs(t) * 100)}%,var(--ghost))`; }
+function colorEst(g, k, panel) {
+  if (st.color === "linea") return R.estaciones[g].l.length > 1 ? "var(--bg)" : COLOR[R.estaciones[g].l[0]];
+  if (k < 0) return "var(--ghost)";
+  if (st.color === "cambio") return div(cur.cambio[k], 0.25);
+  if (st.color === "asim") return div(cur.asim[k], 4);
+  const v = panel === "c" ? cur.ac.res[k] : cur.as.res[k];
+  return `color-mix(in srgb,var(--up) ${Math.round(Math.min(1, v / 3) * 100)}%,var(--ghost))`;
+}
+function barra(px1, unidad, W, H) {          // barra de escala con longitud "redonda"
+  const op = [0.5, 1, 2, 5, 10, 20, 30, 50]; let v = op[0];
+  for (const o of op) if (o * px1 <= 130) v = o;
+  const L = v * px1;
+  return `<g transform="translate(${W - 16 - L},${H - 18})"><line x2="${L}" stroke="var(--ink)" stroke-width="3"/><line y1="-5" y2="5" stroke="var(--ink)" stroke-width="2"/><line x1="${L}" x2="${L}" y1="-5" y2="5" stroke="var(--ink)" stroke-width="2"/><text x="${L / 2}" y="-9" font-size="13" text-anchor="middle" fill="var(--ink)">${v} ${unidad}</text></g>`;
+}
+// panel: "real" (geografía), "s" (SMACOF) o "c" (clásico)
+function dibujarEn(svg, panel) {
+  const W = svg.clientWidth, H = svg.clientHeight; if (!W || !H || !shown) return;
+  const s = escalaBase(W, H) * view.z, ancho = W < 380;
+  const X = x => W / 2 + (x - view.cx) * s, Y = y => H / 2 + 14 - (y - view.cy) * s;
+  const pos = panel === "real" ? new Map(R.estaciones.map((e, g) => [g, [base.geo[2*g], base.geo[2*g+1]]])).entries() : (panel === "c" ? shown.c : shown.s).entries();
+  const P = new Map(pos), cerr = new Set(st.cierres), kIdx = new Map(cur.idx.map((g, k) => [g, k]));
+  let out = "";
+  const fondo = panel === "real" ? null : st.fondo === "real" ? base.geo : st.fondo === "base" ? base.ref : null;
+  if (fondo) for (const l of LINEAS) out += `<polyline points="${R.lineas[l].map(g => X(fondo[2*g]).toFixed(1) + "," + Y(fondo[2*g+1]).toFixed(1)).join(" ")}" fill="none" stroke="var(--ghost)" stroke-width="2.5" stroke-dasharray="4 4"/>`;
+  for (const l of LINEAS) { const seq = R.lineas[l];
+    for (let i = 0; i < seq.length - 1; i++) { const a = P.get(seq[i]), b = P.get(seq[i + 1]);
+      if (!a || !b || (panel !== "real" && cerr.has(l))) continue;
+      const cerrada = panel === "real" && cerr.has(l);
+      out += `<line x1="${X(a[0]).toFixed(1)}" y1="${Y(a[1]).toFixed(1)}" x2="${X(b[0]).toFixed(1)}" y2="${Y(b[1]).toFixed(1)}" stroke="${cerrada ? "var(--ghost)" : COLOR[l]}" stroke-width="${ancho ? 3 : 4}" stroke-linecap="round"${cerrada ? ' stroke-dasharray="2 5"' : ""}/>`; } }
+  if (fondo && st.vectores) for (const [g, p] of P) {
+    const x0 = X(fondo[2*g]), y0 = Y(fondo[2*g+1]), x1 = X(p[0]), y1 = Y(p[1]);
+    if (Math.hypot(x1 - x0, y1 - y0) > 3) out += `<line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="var(--ink)" stroke-width="1" opacity=".4"/>`; }
+  const rz = Math.min(1.6, 1 + 0.18 * Math.log2(view.z));
+  for (const [g, p] of P) { const e = R.estaciones[g], hub = e.l.length > 1, k = kIdx.has(g) ? kIdx.get(g) : -1;
+    if (panel === "real" && k < 0 && st.color !== "linea") { out += `<circle data-g="${g}" cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="3" fill="var(--bg)" stroke="var(--ghost)"/>`; continue; }
+    const r = (hub ? 4.6 : 3.2) * rz, sel = g === st.hover;
+    out += `<circle data-g="${g}" cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="${(sel ? r + 3 : r).toFixed(1)}" fill="${colorEst(g, k, panel)}" stroke="var(--ink)" stroke-width="${sel ? 2.5 : hub ? 1.5 : .7}"/>`; }
+  // nombres: los principales siempre; con zoom, todos los que quepan
+  const cand = [], visto = new Set(), cajas = [];
+  const add = g => { if (P.has(g) && !visto.has(g)) { visto.add(g); cand.push(g); } };
+  add(st.hover); for (const n of ETIQ) add(R.estaciones.findIndex(e => e.n === n));
+  if (view.z >= 1.8) { const orden = [...P.keys()].sort((a, b) => R.estaciones[b].l.length - R.estaciones[a].l.length); orden.forEach(add); }
+  for (const g of cand) { const p = P.get(g), x = X(p[0]), y = Y(p[1]) + 4;
+    if (x < 0 || x > W || y < 0 || y > H) continue;
+    if (ancho && view.z < 1.8 && R.estaciones[g].l.length < 3 && g !== st.hover) continue;
+    const nom = R.estaciones[g].n.replace("/Tenochtitlan", "").replace("/Plaza de la Transparencia", "").replace("/Arena Ciudad de México", "").replace("/Derechos Humanos", "");
+    const der = x > W * 0.6, w = nom.length * 7.3, tx = x + (der ? -8 : 8);
+    const caja = [der ? tx - w : tx, y - 12, der ? tx : tx + w, y + 3];
+    if (g !== st.hover && cajas.some(c => c[0] < caja[2] && caja[0] < c[2] && c[1] < caja[3] && caja[1] < c[3])) continue;
+    cajas.push(caja);
+    out += `<text x="${tx.toFixed(1)}" y="${y.toFixed(1)}" font-size="13" font-weight="${g === st.hover ? 800 : 600}" text-anchor="${der ? "end" : "start"}" fill="var(--ink)">${esc(nom)}</text>`; }
+  out += panel === "real" ? barra(s * base.minKm, "km", W, H) : barra(s, "min", W, H);
+  svg.innerHTML = out;
+}
+function dibujar() {
+  if (!shown) return;
+  tactil();
+  const dos = st.vista !== "smacof";
+  $("maps").classList.toggle("dos", dos); $("figB").hidden = !dos;
+  const T = {real:["Mapa real", "geografía, en km"], s:["Mapa en minutos (SMACOF)", "distancia ≈ tiempo de viaje"], c:["Mapa en minutos (MDS clásico)", "Torgerson–Gower"]};
+  const [pa, pb] = st.vista === "real" ? ["real", "s"] : st.vista === "comparar" ? ["s", "c"] : ["s", null];
+  $("tagA").innerHTML = `${T[pa][0]}<small>${T[pa][1]}</small>`; dibujarEn($("svgA"), pa);
+  if (pb) { $("tagB").innerHTML = `${T[pb][0]}<small>${T[pb][1]}</small>`; dibujarEn($("svgB"), pb); }
+  leyenda(); info();
+}
+function leyenda() {
+  const L = {cambio:["más rápido −25%", "+25% más lento que en el valle base", "linear-gradient(90deg,var(--down),var(--ghost),var(--up))"],
+             asim:["llegar tarda más", "salir tarda más (±4 min)", "linear-gradient(90deg,var(--down),var(--ghost),var(--up))"],
+             forma:["sin cambio", "3+ min de desplazamiento sin escala", "linear-gradient(90deg,var(--ghost),var(--up))"]}[st.color];
+  let h = L ? `<span>${L[0]}</span><span class="ramp" style="background:${L[2]}"></span><span>${L[1]}</span>` :
+    LINEAS.map(l => `<span><i class="dot" style="background:${COLOR[l]}"></i>${l}</span>`).join("");
+  h += st.fondo === "real" ? `<span>· punteado: mapa real llevado a minutos (1 km ≈ ${base.minKm.toFixed(2)} min)</span>` : st.fondo === "base" ? `<span>· punteado: mapa del valle base</span>` : "";
+  $("legend").innerHTML = h;
+}
+function info() {
+  const g = st.hover;
+  $("info").classList.toggle("on", g >= 0);
+  if (g < 0) { $("info").textContent = "Pasa el cursor o toca una estación para ver sus métricas."; return; }
+  const k = cur.idx.indexOf(g), e = R.estaciones[g];
+  const lin = e.l.map(l => `<i class="dot" style="background:${COLOR[l]}"></i>${esc(l)}`).join(" ");
+  if (k < 0) { $("info").innerHTML = `<div class="n">${esc(e.n)}</div><div>${lin} · fuera de servicio en este escenario</div>`; return; }
+  const a = cur.asim[k];
+  $("info").innerHTML = `<div class="n">${esc(e.n)} <span style="font-weight:400;font-size:15px">${lin}</span></div><div class="grid">
+    <div>Viaje promedio desde aquí: <b>${cur.media[k].toFixed(1)} min</b></div>
+    <div>En el valle base: <b>${cur.media0[k].toFixed(1)} min</b> (<b>${pct(cur.cambio[k])}</b>)</div>
+    <div>${a >= 0 ? "Salir tarda" : "Llegar tarda"} <b>${Math.abs(a).toFixed(1)} min</b> más en promedio</div>
+    <div>Cambio de forma: <b>${cur.as.res[k].toFixed(1)} min</b> · vs. mapa real: <b>${cur.dReal[k].toFixed(1)} min</b></div></div>`;
+}
+function tablas() {
+  const fac = cur.as.factor, dt = cur.tm / base.tm - 1;
+  $("k-fac").textContent = "×" + fac.toFixed(2);
+  $("e-fac").textContent = Math.abs(fac - 1) < 0.005 ? "igual que en el valle base" : `la red se ve ${Math.abs((fac - 1) * 100).toFixed(0)}% ${fac > 1 ? "más grande (más lenta)" : "más chica (más rápida)"} que en el valle base`;
+  $("k-t").textContent = cur.tm.toFixed(1) + " min";
+  $("e-t").textContent = Math.abs(dt) < 0.0005 ? "entre dos estaciones cualesquiera" : `entre dos estaciones; ${pct(dt)} vs. ${base.tm.toFixed(1)} min del valle base`;
+  $("k-st").textContent = cur.stS.toFixed(2);
+  $("e-st").textContent = "Stress-1: cuánto se distorsionan los tiempos al aplanarlos; <0.10 bueno, >0.20 pobre";
+  $("k-as").textContent = (cur.asimN * 100).toFixed(1) + "%";
+  $("e-as").textContent = cur.asimN < 0.02 ? "ir y volver tardan casi lo mismo (‖K‖/‖D‖)" : "tamaño de la diferencia ida–vuelta respecto a los tiempos (‖K‖/‖D‖); 0% = simétrico";
+  const filas = [
+    ["Estaciones en servicio", "", cur.n + " de " + R.nEst],
+    ["Viaje promedio", "valle base: " + base.tm.toFixed(1) + " min", cur.tm.toFixed(1) + " min"],
+    ["Tamaño del mapa vs. valle base", "Procrustes con escala, SMACOF", "×" + fac.toFixed(3)],
+    ["Cambio de forma vs. valle base", "disparidad tras quitar la escala; 0 = misma forma", cur.as.disp.toFixed(4)],
+    ["Distorsión vs. mapa real", "disparidad Procrustes contra la geografía", cur.dispGeo.toFixed(3)],
+    ["1 km del mapa real equivale a", "en el valle base, en promedio", base.minKm.toFixed(2) + " min"],
+    ["Stress-1 SMACOF", "minimiza el error directamente", cur.stS.toFixed(3)],
+    ["Stress-1 MDS clásico", "solución cerrada por eigenvalores", cur.stC.toFixed(3)],
+    ["Varianza 2D del clásico", "(λ₁+λ₂)/Σ|λ|", (cur.var2 * 100).toFixed(1) + "%"],
+    ["η: no euclidianidad", "peso de los eigenvalores negativos", cur.eta.toFixed(3)],
+    ["Asimetría ida/vuelta", "‖K‖/‖D‖", (cur.asimN * 100).toFixed(1) + "%"],
+  ];
+  $("mtab").innerHTML = filas.map(([a, b, c]) => `<tr><td>${esc(a)}${b ? `<small>${esc(b)}</small>` : ""}</td><td>${esc(c)}</td></tr>`).join("");
+  const top = (arr, f) => Array.from(arr.keys()).sort((a, b) => arr[b] - arr[a]).slice(0, 3).map(k => `<li>${esc(R.estaciones[cur.idx[k]].n)} <span>${f(arr[k])}</span></li>`).join("");
+  $("topT").innerHTML = top(cur.cambio, pct);
+  $("topF").innerHTML = top(cur.as.res, v => v.toFixed(1) + " min");
+  $("topR").innerHTML = top(cur.dReal, v => v.toFixed(1) + " min");
+}
+
+// ---------------------------------------------------------------- controles
+function chips(id, clase, fn) {
+  $(id).innerHTML = LINEAS.map(l => `<button class="chip ${clase}" data-l="${l}" aria-pressed="false" style="border-color:${COLOR[l]}">${l}<small></small></button>`).join("");
+  $(id).addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) fn(b.dataset.l); });
+}
+function pintar() {
+  for (const [id, v] of [["periodo", st.periodo], ["vista", st.vista], ["color", st.color], ["fondo", st.fondo]])
+    for (const b of $(id).querySelectorAll("button")) b.setAttribute("aria-pressed", b.dataset.v === v);
+  $("dem").value = st.demanda; $("demo").textContent = "×" + (+st.demanda).toFixed(2);
+  $("lluvia").checked = !!st.lluvia; $("alpha").value = st.alpha; $("alphao").textContent = Math.round(st.alpha * 100) + "%";
+  for (const b of $("satChips").children) { const l = b.dataset.l, on = st.sel.includes(l);
+    b.setAttribute("aria-pressed", on); b.style.background = on ? COLOR[l] : ""; b.querySelector("small").textContent = st.sigma[l] ? st.sigma[l].toFixed(1) : ""; }
+  for (const b of $("cieChips").children) b.setAttribute("aria-pressed", st.cierres.includes(b.dataset.l));
+  const s = st.sel.length ? (st.sigma[st.sel[0]] || 0) : 0; $("sig").value = s; $("sigo").textContent = s.toFixed(2); $("sig").disabled = !st.sel.length;
+  $("vectores").checked = st.vectores;
+  for (const b of $("presets").children) b.classList.toggle("on", b.dataset.id === st.preset);
+}
+function cambiar(f, recalc = true) { f(); if (recalc) st.preset = null; pintar(); recalc ? actualizar() : dibujar(); }
+function enlazar() {
+  $("presets").innerHTML = PRESETS.map(p => `<button class="preset" data-id="${p.id}">${esc(p.t)}</button>`).join("");
+  $("presets").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return;
+    const p = PRESETS.find(x => x.id === b.dataset.id), keep = {vista:st.vista, color:st.color, fondo:st.fondo, vectores:st.vectores, alpha:st.alpha};
+    st = Object.assign(nuevo(), keep, JSON.parse(JSON.stringify(p.s)), {preset:p.id}); pintar(); actualizar(); });
+  $("vista").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b && b.dataset.v === "smacof" && st.fondo === "no") { st.fondo = "real"; pintar(); dibujar(); } });
+  $("periodo").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) cambiar(() => st.periodo = b.dataset.v); });
+  for (const k of ["vista", "color", "fondo"]) $(k).addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) cambiar(() => st[k] = b.dataset.v, false); });
+  $("dem").addEventListener("input", () => cambiar(() => st.demanda = +$("dem").value));
+  $("lluvia").addEventListener("change", () => cambiar(() => st.lluvia = $("lluvia").checked ? 1 : 0));
+  $("alpha").addEventListener("input", () => cambiar(() => st.alpha = +$("alpha").value, !!st.lluvia));
+  chips("satChips", "", l => cambiar(() => { st.sel = st.sel.includes(l) ? st.sel.filter(x => x !== l) : st.sel.concat(l); }, false));
+  chips("cieChips", "x", l => cambiar(() => { st.cierres = st.cierres.includes(l) ? st.cierres.filter(x => x !== l) : st.cierres.concat(l); }));
+  $("sig").addEventListener("input", () => cambiar(() => { for (const l of st.sel) st.sigma[l] = +$("sig").value; }));
+  $("vectores").addEventListener("change", () => cambiar(() => st.vectores = $("vectores").checked, false));
+  $("zin").addEventListener("click", () => zoomEn(1.5, $("svgA").clientWidth / 2, $("svgA").clientHeight / 2, $("svgA")));
+  $("zout").addEventListener("click", () => zoomEn(1 / 1.5, $("svgA").clientWidth / 2, $("svgA").clientHeight / 2, $("svgA")));
+  $("zfit").addEventListener("click", () => { ajustar(); dibujar(); });
+  $("zcen").addEventListener("click", () => { const zi = R.estaciones.findIndex(e => e.n === "Hidalgo"); view.z = 3; view.cx = base.ref[2 * zi]; view.cy = base.ref[2 * zi + 1]; dibujar(); });
+  for (const svg of [$("svgA"), $("svgB")]) {
+    const ptrs = new Map(); let movido = false, dist0 = 0;
+    svg.addEventListener("wheel", ev => { ev.preventDefault(); const r = svg.getBoundingClientRect(); zoomEn(Math.exp(-ev.deltaY * 0.0015), ev.clientX - r.left, ev.clientY - r.top, svg); }, {passive:false});
+    svg.addEventListener("pointerdown", ev => { ptrs.set(ev.pointerId, [ev.clientX, ev.clientY]); movido = false;
+      if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; dist0 = Math.hypot(a[0] - b[0], a[1] - b[1]); }
+      if (ev.pointerType === "mouse" || view.z > 1.01 || ptrs.size === 2) svg.setPointerCapture(ev.pointerId); });
+    svg.addEventListener("pointermove", ev => {
+      if (!ptrs.has(ev.pointerId)) { const c = ev.target.closest("circle"); if (c && +c.dataset.g !== st.hover) { st.hover = +c.dataset.g; dibujar(); } return; }
+      const prev = ptrs.get(ev.pointerId); ptrs.set(ev.pointerId, [ev.clientX, ev.clientY]);
+      const s = escalaBase(svg.clientWidth, svg.clientHeight) * view.z;
+      if (ptrs.size === 2) { const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), r = svg.getBoundingClientRect();
+        if (dist0 > 0) zoomEn(d / dist0, (a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top, svg); dist0 = d; movido = true; return; }
+      if (ev.pointerType !== "mouse" && view.z <= 1.01) return;
+      const dx = ev.clientX - prev[0], dy = ev.clientY - prev[1];
+      if (Math.abs(dx) + Math.abs(dy) > 0) { if (Math.hypot(dx, dy) > 2) movido = true; svg.classList.add("drag"); view.cx -= dx / s; view.cy += dy / s; dibujar(); } });
+    const fin = ev => { ptrs.delete(ev.pointerId); svg.classList.remove("drag");
+      if (!movido && ev.type === "pointerup") { const c = ev.target.closest("circle"); st.hover = c ? +c.dataset.g : -1; dibujar(); } };
+    svg.addEventListener("pointerup", fin); svg.addEventListener("pointercancel", fin);
+    svg.addEventListener("dblclick", ev => { const r = svg.getBoundingClientRect(); zoomEn(2, ev.clientX - r.left, ev.clientY - r.top, svg); });
+  }
+  const ro = new ResizeObserver(() => dibujar()); ro.observe($("svgA")); ro.observe($("svgB"));
+}
+function tactil() { for (const svg of [$("svgA"), $("svgB")]) svg.style.touchAction = view.z > 1.01 ? "none" : "pan-y"; }
+
+fetch("red.json").then(r => r.json()).then(red => {
+  R = Motor.preparar(red);
+  inicializar(); enlazar(); Object.assign(st, {periodo:"pico_am", preset:"am"}); pintar(); actualizar();
+}).catch(err => { $("info").textContent = "No se pudo cargar la red: " + err.message; });
+}
+</script>
+</body>
+</html>

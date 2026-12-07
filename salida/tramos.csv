@@ -1,0 +1,367 @@
+est_u,est_v,linea,marcha,sentido,km,F,tipo,exterior,confianza,hub_u,saturacion_pico_am,t_esperado_pico_am,saturacion_valle,t_esperado_valle,saturacion_pico_pm,t_esperado_pico_pm
+Observatorio,Tacubaya,1,1,entrante,1.412,7088659,subterraneo,0,alta,1.0,0.1361,2.4857,0.051,2.4154,0.0306,2.4197
+Tacubaya,Observatorio,1,-1,saliente,1.412,7088659,subterraneo,0,alta,1.3,0.034,2.5318,0.051,2.526,0.1224,2.5896
+Tacubaya,Juanacatlán,1,1,entrante,1.308,10685794,subterraneo,0,alta,1.3,0.2051,2.5009,0.0769,2.3908,0.0461,2.3886
+Juanacatlán,Tacubaya,1,-1,saliente,1.308,10685794,subterraneo,0,alta,1.0,0.0513,2.2809,0.0769,2.2795,0.1846,2.3662
+Juanacatlán,Chapultepec,1,1,entrante,1.123,11727606,subterraneo,0,alta,1.0,0.2251,2.1181,0.0844,2.014,0.0506,2.0129
+Chapultepec,Juanacatlán,1,-1,saliente,1.123,11727606,subterraneo,0,alta,1.0,0.0563,2.0156,0.0844,2.014,0.2026,2.102
+Chapultepec,Sevilla,1,1,entrante,0.651,19345912,subterraneo,0,alta,1.0,0.3713,1.5038,0.1392,1.3472,0.0835,1.3409
+Sevilla,Chapultepec,1,-1,saliente,0.651,19345912,subterraneo,0,alta,1.0,0.0928,1.3443,0.1392,1.3472,0.3342,1.476
+Sevilla,Insurgentes,1,1,entrante,0.795,23387655,subterraneo,0,alta,1.0,0.4489,1.7973,0.1683,1.5749,0.101,1.5583
+Insurgentes,Sevilla,1,-1,saliente,0.795,23387655,subterraneo,0,alta,1.0,0.1122,1.5632,0.1683,1.5749,0.404,1.7565
+Insurgentes,Cuauhtémoc,1,1,entrante,0.943,30296367,subterraneo,0,alta,1.0,0.5815,2.1773,0.2181,1.8261,0.1308,1.7902
+Cuauhtémoc,Insurgentes,1,-1,saliente,0.943,30296367,subterraneo,0,alta,1.0,0.1454,1.798,0.2181,1.8261,0.5233,2.1106
+Cuauhtémoc,Balderas,1,1,entrante,0.559,32828603,subterraneo,0,alta,1.0,0.6301,1.6019,0.2363,1.2573,0.1418,1.228
+Balderas,Cuauhtémoc,1,-1,saliente,0.559,32828603,subterraneo,0,alta,1.15,0.1575,1.2923,0.2363,1.3184,0.5671,1.6244
+Salto del Agua,Balderas,1,-1,entrante,0.608,45137423,subterraneo,0,alta,1.15,0.8663,2.131,0.3249,1.4537,0.1949,1.3843
+Balderas,Salto del Agua,1,1,saliente,0.608,45137423,subterraneo,0,alta,1.15,0.2166,1.3966,0.3249,1.4537,0.7797,1.992
+Isabel la Católica,Salto del Agua,1,-1,entrante,0.595,42695213,subterraneo,0,alta,1.0,0.8194,1.903,0.3073,1.3552,0.1844,1.3005
+Salto del Agua,Isabel la Católica,1,1,saliente,0.595,42695213,subterraneo,0,alta,1.15,0.2049,1.3703,0.3073,1.4205,0.7375,1.9068
+Pino Suárez,Isabel la Católica,1,-1,entrante,0.532,39844754,subterraneo,0,alta,1.15,0.7647,1.8399,0.2868,1.3095,0.1721,1.2591
+Isabel la Católica,Pino Suárez,1,1,saliente,0.532,39844754,subterraneo,0,alta,1.0,0.1912,1.2095,0.2868,1.2454,0.6883,1.6246
+Merced,Pino Suárez,1,-1,entrante,0.895,35124180,subterraneo,0,alta,1.0,0.6741,2.2137,0.2528,1.7769,0.1517,1.7303
+Pino Suárez,Merced,1,1,saliente,0.895,35124180,subterraneo,0,alta,1.15,0.1685,1.7978,0.2528,1.8389,0.6067,2.2243
+Candelaria,Merced,1,-1,entrante,0.848,28893743,subterraneo,0,alta,1.15,0.5546,2.0801,0.208,1.7365,0.1248,1.7038
+Merced,Candelaria,1,1,saliente,0.848,28893743,subterraneo,0,alta,1.0,0.1386,1.6539,0.208,1.6767,0.4991,1.9317
+San Lázaro,Candelaria,1,-1,entrante,1.016,25866363,subterraneo,0,alta,1.15,0.4965,2.2808,0.1862,1.9738,0.1117,1.9439
+Candelaria,San Lázaro,1,1,saliente,1.016,25866363,subterraneo,0,alta,1.15,0.1241,1.9509,0.1862,1.9738,0.4468,2.2233
+Moctezuma,San Lázaro,1,-1,entrante,0.628,22055576,subterraneo,0,alta,1.0,0.4233,1.5099,0.1587,1.3218,0.0952,1.3116
+San Lázaro,Moctezuma,1,1,saliente,0.628,22055576,subterraneo,0,alta,1.15,0.1058,1.3717,0.1587,1.3796,0.381,1.5464
+Balbuena,Moctezuma,1,-1,entrante,0.853,18897143,subterraneo,0,alta,1.0,0.3627,1.8119,0.136,1.6442,0.0816,1.6347
+Moctezuma,Balbuena,1,1,saliente,0.853,18897143,subterraneo,0,alta,1.0,0.0907,1.6386,0.136,1.6442,0.3264,1.7826
+Boulevard Puerto Aéreo,Balbuena,1,-1,entrante,0.745,17479365,subterraneo,0,alta,1.0,0.3355,1.6225,0.1258,1.48,0.0755,1.475
+Balbuena,Boulevard Puerto Aéreo,1,1,saliente,0.745,17479365,subterraneo,0,alta,1.0,0.0839,1.4782,0.1258,1.48,0.3019,1.5979
+Gómez Farías,Boulevard Puerto Aéreo,1,-1,entrante,0.761,14405195,subterraneo,0,alta,1.0,0.2765,1.6047,0.1037,1.4938,0.0622,1.4933
+Boulevard Puerto Aéreo,Gómez Farías,1,1,saliente,0.761,14405195,subterraneo,0,alta,1.0,0.0691,1.4958,0.1037,1.4938,0.2488,1.5866
+Zaragoza,Gómez Farías,1,-1,entrante,0.912,10647166,subterraneo,0,alta,1.0,0.2044,1.7864,0.0766,1.7027,0.046,1.7058
+Gómez Farías,Zaragoza,1,1,saliente,0.912,10647166,subterraneo,0,alta,1.0,0.0511,1.7078,0.0766,1.7027,0.1839,1.774
+Pantitlán,Zaragoza,1,-1,entrante,1.47,6113536,subterraneo,0,alta,1.45,0.1173,2.7276,0.044,2.6608,0.0264,2.666
+Zaragoza,Pantitlán,1,1,saliente,1.47,6113536,subterraneo,0,alta,1.0,0.0293,2.5024,0.044,2.4951,0.1056,2.55
+Cuatro Caminos,Panteones,2,1,entrante,1.789,16450702,superficie,1,media,1.0,0.3157,3.2135,0.1184,3.0116,0.071,2.9878
+Panteones,Cuatro Caminos,2,-1,saliente,1.789,16450702,superficie,1,media,1.0,0.0789,2.9937,0.1184,3.0116,0.2842,3.1795
+Panteones,Tacuba,2,1,entrante,1.566,18176068,superficie,1,media,1.0,0.3489,2.9045,0.1308,2.6928,0.0785,2.6685
+Tacuba,Panteones,2,-1,saliente,1.566,18176068,superficie,1,media,1.15,0.0872,2.7303,0.1308,2.7497,0.314,2.9338
+Tacuba,Cuitláhuac,2,1,entrante,0.787,23204464,subterraneo,0,alta,1.15,0.4454,1.8547,0.167,1.6197,0.1002,1.5989
+Cuitláhuac,Tacuba,2,-1,saliente,0.787,23204464,subterraneo,0,alta,1.0,0.1113,1.5476,0.167,1.5616,0.4008,1.7377
+Cuitláhuac,Popotla,2,1,entrante,0.77,25388454,subterraneo,0,alta,1.0,0.4873,1.7911,0.1827,1.5447,0.1096,1.5219
+Popotla,Cuitláhuac,2,-1,saliente,0.77,25388454,subterraneo,0,alta,1.0,0.1218,1.5274,0.1827,1.5447,0.4386,1.7446
+Popotla,Colegio Militar,2,1,entrante,0.612,26733901,subterraneo,0,alta,1.0,0.5131,1.5625,0.1924,1.3134,0.1154,1.2923
+Colegio Militar,Popotla,2,-1,saliente,0.612,26733901,subterraneo,0,alta,1.0,0.1283,1.2974,0.1924,1.3134,0.4618,1.5146
+Colegio Militar,Normal,2,1,entrante,0.666,28950043,subterraneo,0,alta,1.0,0.5556,1.693,0.2084,1.4028,0.125,1.3756
+Normal,Colegio Militar,2,-1,saliente,0.666,28950043,subterraneo,0,alta,1.0,0.1389,1.3816,0.2084,1.4028,0.5001,1.6367
+Normal,San Cosme,2,1,entrante,0.807,33419730,subterraneo,0,alta,1.0,0.6414,2.0224,0.2405,1.6345,0.1443,1.5927
+San Cosme,Normal,2,-1,saliente,0.807,33419730,subterraneo,0,alta,1.0,0.1604,1.6009,0.2405,1.6345,0.5773,1.9466
+San Cosme,Revolución,2,1,entrante,0.687,36489191,subterraneo,0,alta,1.0,0.7003,1.8959,0.2626,1.4664,0.1576,1.4213
+Revolución,San Cosme,2,-1,saliente,0.687,36489191,subterraneo,0,alta,1.0,0.1751,1.4298,0.2626,1.4664,0.6303,1.8104
+Revolución,Hidalgo,2,1,entrante,0.737,40830743,subterraneo,0,alta,1.0,0.7837,2.0925,0.2939,1.5635,0.1763,1.505
+Hidalgo,Revolución,2,-1,saliente,0.737,40830743,subterraneo,0,alta,1.15,0.1959,1.5748,0.2939,1.628,0.7053,2.096
+Bellas Artes,Hidalgo,2,-1,entrante,0.597,47571297,subterraneo,0,alta,1.15,0.913,2.1885,0.3424,1.4496,0.2054,1.3702
+Hidalgo,Bellas Artes,2,1,saliente,0.597,47571297,subterraneo,0,alta,1.15,0.2283,1.3834,0.3424,1.4496,0.8217,2.0355
+Allende,Bellas Artes,2,-1,entrante,0.537,44164741,subterraneo,0,alta,1.0,0.8477,1.8396,0.3179,1.2721,0.1907,1.2134
+Bellas Artes,Allende,2,1,saliente,0.537,44164741,subterraneo,0,alta,1.15,0.2119,1.2836,0.3179,1.3382,0.7629,1.8422
+Zócalo/Tenochtitlan,Allende,2,-1,entrante,0.752,39746035,subterraneo,0,alta,1.0,0.7628,2.0889,0.2861,1.5811,0.1716,1.525
+Allende,Zócalo/Tenochtitlan,2,1,saliente,0.752,39746035,subterraneo,0,alta,1.0,0.1907,1.5351,0.2861,1.5811,0.6866,1.9873
+Pino Suárez,Zócalo/Tenochtitlan,2,-1,entrante,0.895,35005404,subterraneo,0,alta,1.15,0.6719,2.312,0.2519,1.8376,0.1512,1.7841
+Zócalo/Tenochtitlan,Pino Suárez,2,1,saliente,0.895,35005404,subterraneo,0,alta,1.0,0.168,1.7359,0.2519,1.7756,0.6047,2.1229
+San Antonio Abad,Pino Suárez,2,-1,entrante,0.967,30081213,subterraneo,0,alta,1.0,0.5773,2.2082,0.2165,1.8605,0.1299,1.8216
+Pino Suárez,San Antonio Abad,2,1,saliente,0.967,30081213,subterraneo,0,alta,1.15,0.1443,1.8868,0.2165,1.9207,0.5196,2.2265
+Chabacano,San Antonio Abad,2,-1,entrante,0.792,28710007,subterraneo,0,alta,1.3,0.551,2.0697,0.2066,1.7105,0.124,1.6741
+San Antonio Abad,Chabacano,2,1,saliente,0.792,28710007,subterraneo,0,alta,1.0,0.1378,1.5673,0.2066,1.5911,0.4959,1.835
+Viaducto,Chabacano,2,-1,entrante,0.924,25428206,subterraneo,0,alta,1.0,0.488,2.0387,0.183,1.7749,0.1098,1.7481
+Chabacano,Viaducto,2,1,saliente,0.924,25428206,subterraneo,0,alta,1.3,0.122,1.8674,0.183,1.8923,0.4392,2.1418
+Xola,Viaducto,2,-1,entrante,0.64,23188743,superficie,1,media,1.0,0.4451,1.5442,0.1669,1.3428,0.1001,1.3275
+Viaducto,Xola,2,1,saliente,0.64,23188743,superficie,1,media,1.0,0.1113,1.3318,0.1669,1.3428,0.4006,1.5065
+Villa de Cortés,Xola,2,-1,entrante,0.848,20100717,superficie,1,media,1.0,0.3858,1.8204,0.1447,1.6405,0.0868,1.6262
+Xola,Villa de Cortés,2,1,saliente,0.848,20100717,superficie,1,media,1.0,0.0964,1.6304,0.1447,1.6405,0.3472,1.788
+Nativitas,Villa de Cortés,2,-1,entrante,0.9,17442876,superficie,1,media,1.0,0.3348,1.8585,0.1255,1.7076,0.0753,1.6971
+Villa de Cortés,Nativitas,2,1,saliente,0.9,17442876,superficie,1,media,1.0,0.0837,1.7007,0.1255,1.7076,0.3013,1.8321
+Portales,Nativitas,2,-1,entrante,1.074,15254285,superficie,1,media,1.0,0.2928,2.0924,0.1098,1.9552,0.0659,1.9457
+Nativitas,Portales,2,1,saliente,1.074,15254285,superficie,1,media,1.0,0.0732,1.9493,0.1098,1.9552,0.2635,2.0692
+Ermita,Portales,2,-1,entrante,0.898,13126814,superficie,1,media,1.15,0.2519,1.8552,0.0945,1.7456,0.0567,1.7417
+Portales,Ermita,2,1,saliente,0.898,13126814,superficie,1,media,1.0,0.063,1.6889,0.0945,1.6896,0.2267,1.7763
+General Anaya,Ermita,2,-1,entrante,0.988,11085123,superficie,1,media,1.0,0.2128,1.9027,0.0798,1.8142,0.0479,1.813
+Ermita,General Anaya,2,1,saliente,0.988,11085123,superficie,1,media,1.15,0.0532,1.8706,0.0798,1.8699,0.1915,1.9479
+Tasqueña,General Anaya,2,-1,entrante,1.48,8043252,superficie,1,media,1.0,0.1544,2.5963,0.0579,2.5173,0.0347,2.5165
+General Anaya,Tasqueña,2,1,saliente,1.48,8043252,superficie,1,media,1.0,0.0386,2.5187,0.0579,2.5173,0.1389,2.5849
+Indios Verdes,Deportivo 18 de Marzo,3,1,entrante,1.316,14743513,superficie,1,media,1.0,0.283,2.4571,0.1061,2.3085,0.0637,2.2983
+Deportivo 18 de Marzo,Indios Verdes,3,-1,saliente,1.316,14743513,superficie,1,media,1.15,0.0707,2.3579,0.1061,2.3648,0.2547,2.4948
+Deportivo 18 de Marzo,Potrero,3,1,entrante,1.116,19051960,subterraneo,0,alta,1.15,0.3657,2.2932,0.1371,2.0902,0.0823,2.0732
+Potrero,Deportivo 18 de Marzo,3,-1,saliente,1.116,19051960,subterraneo,0,alta,1.0,0.0914,2.0223,0.1371,2.0331,0.3291,2.1903
+Potrero,La Raza,3,1,entrante,1.256,21232867,subterraneo,0,alta,1.0,0.4075,2.4843,0.1528,2.2504,0.0917,2.227
+La Raza,Potrero,3,-1,saliente,1.256,21232867,subterraneo,0,alta,1.15,0.1019,2.2892,0.1528,2.3079,0.3668,2.5127
+La Raza,Tlatelolco,3,1,entrante,1.595,26017056,subterraneo,0,alta,1.15,0.4993,3.2137,0.1873,2.8402,0.1124,2.7936
+Tlatelolco,La Raza,3,-1,saliente,1.595,26017056,subterraneo,0,alta,1.0,0.1248,2.7465,0.1873,2.7814,0.4494,3.0681
+Tlatelolco,Guerrero,3,1,entrante,1.192,28575819,subterraneo,0,alta,1.0,0.5485,2.5423,0.2057,2.1919,0.1234,2.152
+Guerrero,Tlatelolco,3,-1,saliente,1.192,28575819,subterraneo,0,alta,1.15,0.1371,2.2175,0.2057,2.2515,0.4936,2.5589
+Guerrero,Hidalgo,3,1,entrante,0.852,29828898,subterraneo,0,alta,1.15,0.5725,2.1082,0.2147,1.7468,0.1288,1.7107
+Hidalgo,Guerrero,3,-1,saliente,0.852,29828898,subterraneo,0,alta,1.15,0.1431,1.7184,0.2147,1.7468,0.5153,2.0382
+Juárez,Hidalgo,3,-1,entrante,0.401,50171925,subterraneo,0,alta,1.0,0.9629,1.7762,0.3611,1.0906,0.2167,1.0237
+Hidalgo,Juárez,3,1,saliente,0.401,50171925,subterraneo,0,alta,1.15,0.2407,1.0966,0.3611,1.16,0.8667,1.7708
+Balderas,Juárez,3,-1,entrante,0.809,47910022,subterraneo,0,alta,1.15,0.9195,2.5749,0.3448,1.781,0.2069,1.692
+Juárez,Balderas,3,1,saliente,0.809,47910022,subterraneo,0,alta,1.0,0.2299,1.6463,0.3448,1.713,0.8276,2.2825
+Niños Héroes,Balderas,3,-1,entrante,0.815,46527392,subterraneo,0,alta,1.0,0.893,2.3944,0.3349,1.7144,0.2009,1.6378
+Balderas,Niños Héroes,3,1,saliente,0.815,46527392,subterraneo,0,alta,1.15,0.2232,1.7117,0.3349,1.7817,0.8037,2.3834
+Hospital General,Niños Héroes,3,-1,entrante,0.709,43503026,subterraneo,0,alta,1.0,0.8349,2.1209,0.3131,1.5344,0.1879,1.4717
+Niños Héroes,Hospital General,3,1,saliente,0.709,43503026,subterraneo,0,alta,1.0,0.2087,1.4831,0.3131,1.5344,0.7515,2.0027
+Centro Médico,Hospital General,3,-1,entrante,0.803,40698014,subterraneo,0,alta,1.15,0.7811,2.3261,0.2929,1.7289,0.1758,1.664
+Hospital General,Centro Médico,3,1,saliente,0.803,40698014,subterraneo,0,alta,1.0,0.1953,1.6165,0.2929,1.6645,0.703,2.0966
+Etiopía/Plaza de la Transparencia,Centro Médico,3,-1,entrante,1.269,37982491,subterraneo,0,alta,1.0,0.729,2.9184,0.2734,2.362,0.164,2.2923
+Centro Médico,Etiopía/Plaza de la Transparencia,3,1,saliente,1.269,37982491,subterraneo,0,alta,1.15,0.1822,2.3639,0.2734,2.4252,0.6561,2.9136
+Eugenia,Etiopía/Plaza de la Transparencia,3,-1,entrante,1.1,34162307,subterraneo,0,alta,1.0,0.6557,2.5297,0.2459,2.0828,0.1475,2.0308
+Etiopía/Plaza de la Transparencia,Eugenia,3,1,saliente,1.1,34162307,subterraneo,0,alta,1.0,0.1639,2.0409,0.2459,2.0828,0.5901,2.444
+División del Norte,Eugenia,3,-1,entrante,0.865,32121097,subterraneo,0,alta,1.0,0.6165,2.0903,0.2312,1.7167,0.1387,1.6781
+Eugenia,División del Norte,3,1,saliente,0.865,32121097,subterraneo,0,alta,1.0,0.1541,1.6862,0.2312,1.7167,0.5548,2.0183
+Zapata,División del Norte,3,-1,entrante,0.944,29850676,subterraneo,0,alta,1.15,0.5729,2.259,0.2148,1.8853,0.1289,1.8465
+División del Norte,Zapata,3,1,saliente,0.944,29850676,subterraneo,0,alta,1.0,0.1432,1.7973,0.2148,1.8253,0.5156,2.1028
+Coyoacán,Zapata,3,-1,entrante,1.303,27245252,subterraneo,0,alta,1.0,0.5229,2.6907,0.1961,2.3513,0.1177,2.3117
+Zapata,Coyoacán,3,1,saliente,1.303,27245252,subterraneo,0,alta,1.15,0.1307,2.3771,0.1961,2.4105,0.4706,2.7076
+Viveros/Derechos Humanos,Coyoacán,3,-1,entrante,1.058,22957733,subterraneo,0,alta,1.0,0.4406,2.2057,0.1652,1.9643,0.0991,1.9415
+Coyoacán,Viveros/Derechos Humanos,3,1,saliente,1.058,22957733,subterraneo,0,alta,1.0,0.1102,1.9474,0.1652,1.9643,0.3966,2.162
+Miguel Ángel de Quevedo,Viveros/Derechos Humanos,3,-1,entrante,0.974,20036514,subterraneo,0,alta,1.0,0.3846,2.0191,0.1442,1.8273,0.0865,1.8124
+Viveros/Derechos Humanos,Miguel Ángel de Quevedo,3,1,saliente,0.974,20036514,subterraneo,0,alta,1.0,0.0961,1.8171,0.1442,1.8273,0.3461,1.9851
+Copilco,Miguel Ángel de Quevedo,3,-1,entrante,1.445,14874706,superficie,1,media,1.0,0.2855,2.6568,0.1071,2.4984,0.0642,2.4859
+Miguel Ángel de Quevedo,Copilco,3,1,saliente,1.445,14874706,superficie,1,media,1.0,0.0714,2.4903,0.1071,2.4984,0.2569,2.6307
+Universidad,Copilco,3,-1,entrante,1.456,9076256,superficie,1,media,1.0,0.1742,2.5783,0.0653,2.4875,0.0392,2.4869
+Copilco,Universidad,3,1,saliente,1.456,9076256,superficie,1,media,1.0,0.0435,2.4895,0.0653,2.4875,0.1568,2.565
+Martín Carrera,Talismán,4,1,entrante,1.279,3709385,elevado,1,alta,1.15,0.0712,2.3273,0.0267,2.2699,0.016,2.298
+Talismán,Martín Carrera,4,-1,saliente,1.279,3709385,elevado,1,alta,1.0,0.0178,2.2438,0.0267,2.2149,0.0641,2.2678
+Talismán,Bondojito,4,1,entrante,1.109,4245361,elevado,1,alta,1.0,0.0815,2.0298,0.0306,1.9721,0.0183,2.0001
+Bondojito,Talismán,4,-1,saliente,1.109,4245361,elevado,1,alta,1.0,0.0204,2.001,0.0306,1.9721,0.0733,2.0256
+Bondojito,Consulado,4,1,entrante,0.795,5161618,elevado,1,alta,1.0,0.0991,1.5794,0.0371,1.5223,0.0223,1.5507
+Consulado,Bondojito,4,-1,saliente,0.795,5161618,elevado,1,alta,1.15,0.0248,1.6066,0.0371,1.5774,0.0892,1.6311
+Consulado,Canal del Norte,4,1,entrante,1.034,5740243,elevado,1,alta,1.15,0.1102,1.9914,0.0413,1.9238,0.0248,1.9501
+Canal del Norte,Consulado,4,-1,saliente,1.034,5740243,elevado,1,alta,1.0,0.0275,1.8962,0.0413,1.8687,0.0992,1.9293
+Canal del Norte,Morelos,4,1,entrante,1.06,6811963,elevado,1,alta,1.0,0.1307,1.9846,0.049,1.9096,0.0294,1.9344
+Morelos,Canal del Norte,4,-1,saliente,1.06,6811963,elevado,1,alta,1.15,0.0327,1.9909,0.049,1.9649,0.1177,2.0338
+Morelos,Candelaria,4,1,entrante,1.212,7911227,elevado,1,alta,1.15,0.1518,2.2799,0.0569,2.1888,0.0342,2.2105
+Candelaria,Morelos,4,-1,saliente,1.212,7911227,elevado,1,alta,1.15,0.038,2.2124,0.0569,2.1888,0.1367,2.2697
+Fray Servando,Candelaria,4,-1,entrante,0.783,2668352,elevado,1,alta,1.0,0.0512,1.5431,0.0192,1.4992,0.0115,1.5302
+Candelaria,Fray Servando,4,1,saliente,0.783,2668352,elevado,1,alta,1.15,0.0128,1.5856,0.0192,1.5543,0.0461,1.5966
+Jamaica,Fray Servando,4,-1,entrante,1.183,1420320,elevado,1,alta,1.15,0.0273,2.1655,0.0102,2.1244,0.0061,2.156
+Fray Servando,Jamaica,4,1,saliente,1.183,1420320,elevado,1,alta,1.0,0.0068,2.1012,0.0102,2.0694,0.0245,2.1091
+Santa Anita,Jamaica,4,-1,entrante,0.908,328528,elevado,1,alta,1.15,0.0063,1.7626,0.0024,1.7279,0.0014,1.7609
+Jamaica,Santa Anita,4,1,saliente,0.908,328528,elevado,1,alta,1.15,0.0016,1.761,0.0024,1.7279,0.0057,1.7623
+Pantitlán,Hangares,5,1,entrante,1.794,7942477,superficie,1,alta,1.45,0.1524,3.2482,0.0572,3.1409,0.0343,3.149
+Hangares,Pantitlán,5,-1,saliente,1.794,7942477,superficie,1,alta,1.0,0.0381,2.9863,0.0572,2.9748,0.1372,3.0625
+Hangares,Terminal Aérea,5,1,entrante,1.303,8706234,superficie,1,alta,1.0,0.1671,2.3576,0.0627,2.2664,0.0376,2.2779
+Terminal Aérea,Hangares,5,-1,saliente,1.303,8706234,superficie,1,alta,1.0,0.0418,2.2801,0.0627,2.2664,0.1504,2.3459
+Terminal Aérea,Oceanía,5,1,entrante,1.324,11519044,superficie,1,alta,1.0,0.2211,2.4297,0.0829,2.3086,0.0497,2.3147
+Oceanía,Terminal Aérea,5,-1,saliente,1.324,11519044,superficie,1,alta,1.15,0.0553,2.3731,0.0829,2.3643,0.199,2.4718
+Oceanía,Aragón,5,1,entrante,1.369,12838132,superficie,1,alta,1.15,0.2464,2.5803,0.0924,2.436,0.0554,2.4383
+Aragón,Oceanía,5,-1,saliente,1.369,12838132,superficie,1,alta,1.0,0.0616,2.3865,0.0924,2.3801,0.2218,2.4981
+Aragón,Eduardo Molina,5,1,entrante,1.01,13944068,superficie,1,alta,1.0,0.2676,1.9898,0.1004,1.8594,0.0602,1.8652
+Eduardo Molina,Aragón,5,-1,saliente,1.01,13944068,superficie,1,alta,1.0,0.0669,1.8682,0.1004,1.8594,0.2409,1.9702
+Eduardo Molina,Consulado,5,1,entrante,0.965,15004004,superficie,1,alta,1.0,0.288,1.9365,0.108,1.7973,0.0648,1.8019
+Consulado,Eduardo Molina,5,-1,saliente,0.965,15004004,superficie,1,alta,1.15,0.072,1.8607,0.108,1.8535,0.2592,1.9775
+Consulado,Valle Gómez,5,1,entrante,0.829,15730617,superficie,1,alta,1.15,0.3019,1.8035,0.1132,1.6565,0.0679,1.6612
+Valle Gómez,Consulado,5,-1,saliente,0.829,15730617,superficie,1,alta,1.0,0.0755,1.6087,0.1132,1.6001,0.2717,1.7168
+Valle Gómez,Misterios,5,1,entrante,1.119,16417131,superficie,1,alta,1.0,0.3151,2.1952,0.1182,2.0289,0.0709,2.0285
+Misterios,Valle Gómez,5,-1,saliente,1.119,16417131,superficie,1,alta,1.0,0.0788,2.0325,0.1182,2.0289,0.2836,2.1688
+Misterios,La Raza,5,1,entrante,1.042,17600973,superficie,1,media,1.0,0.3378,2.0959,0.1267,1.9204,0.076,1.919
+La Raza,Misterios,5,-1,saliente,1.042,17600973,superficie,1,media,1.15,0.0845,1.9789,0.1267,1.9772,0.304,2.1326
+Autobuses del Norte,La Raza,5,-1,entrante,1.125,8290553,subterraneo,0,alta,1.0,0.1591,2.0876,0.0597,2.0066,0.0358,2.0204
+La Raza,Autobuses del Norte,5,1,saliente,1.125,8290553,subterraneo,0,alta,1.15,0.0398,2.0774,0.0597,2.062,0.1432,2.1349
+Instituto del Petróleo,Autobuses del Norte,5,-1,entrante,1.217,5165789,subterraneo,0,alta,1.15,0.0991,2.2429,0.0372,2.1838,0.0223,2.2016
+Autobuses del Norte,Instituto del Petróleo,5,1,saliente,1.217,5165789,subterraneo,0,alta,1.0,0.0248,2.1477,0.0372,2.1287,0.0892,2.1811
+Politécnico,Instituto del Petróleo,5,-1,entrante,1.338,4288865,subterraneo,0,alta,1.0,0.0823,2.3536,0.0309,2.2998,0.0185,2.3184
+Instituto del Petróleo,Politécnico,5,1,saliente,1.338,4288865,subterraneo,0,alta,1.15,0.0206,2.3745,0.0309,2.3549,0.0741,2.4044
+El Rosario,Tezozómoc,6,1,entrante,1.407,2384829,superficie,1,media,1.15,0.0458,2.4939,0.0172,2.448,0.0103,2.4744
+Tezozómoc,El Rosario,6,-1,saliente,1.407,2384829,superficie,1,media,1.0,0.0114,2.42,0.0172,2.393,0.0412,2.4361
+Tezozómoc,UAM-Azcapotzalco,6,1,entrante,1.123,3278589,subterraneo,0,alta,1.0,0.0629,2.0366,0.0236,1.9883,0.0142,2.0143
+UAM-Azcapotzalco,Tezozómoc,6,-1,saliente,1.123,3278589,subterraneo,0,alta,1.0,0.0157,2.0149,0.0236,1.9883,0.0566,2.0335
+UAM-Azcapotzalco,Ferrería/Arena Ciudad de México,6,1,entrante,1.323,4473488,subterraneo,0,alta,1.0,0.0859,2.3401,0.0322,2.2801,0.0193,2.3036
+Ferrería/Arena Ciudad de México,UAM-Azcapotzalco,6,-1,saliente,1.323,4473488,subterraneo,0,alta,1.0,0.0215,2.3046,0.0322,2.2801,0.0773,2.3351
+Ferrería/Arena Ciudad de México,Norte 45,6,1,entrante,1.222,7737465,subterraneo,0,alta,1.0,0.1485,2.2309,0.0557,2.1465,0.0334,2.1653
+Norte 45,Ferrería/Arena Ciudad de México,6,-1,saliente,1.222,7737465,subterraneo,0,alta,1.0,0.0371,2.1671,0.0557,2.1465,0.1337,2.2213
+Norte 45,Vallejo,6,1,entrante,0.81,8654044,subterraneo,0,alta,1.0,0.1661,1.6296,0.0623,1.5522,0.0374,1.5731
+Vallejo,Norte 45,6,-1,saliente,0.81,8654044,subterraneo,0,alta,1.0,0.0415,1.5746,0.0623,1.5522,0.1495,1.6209
+Vallejo,Instituto del Petróleo,6,1,entrante,0.905,9792497,subterraneo,0,alta,1.0,0.1879,1.7837,0.0705,1.6934,0.0423,1.712
+Instituto del Petróleo,Vallejo,6,-1,saliente,0.905,9792497,subterraneo,0,alta,1.15,0.047,1.7691,0.0705,1.749,0.1692,1.8308
+Lindavista,Instituto del Petróleo,6,-1,entrante,1.408,8078343,subterraneo,0,alta,1.0,0.155,2.5112,0.0581,2.4173,0.0349,2.434
+Instituto del Petróleo,Lindavista,6,1,saliente,1.408,8078343,subterraneo,0,alta,1.15,0.0388,2.4914,0.0581,2.4727,0.1395,2.5572
+Deportivo 18 de Marzo,Lindavista,6,-1,entrante,1.225,5580232,subterraneo,0,alta,1.15,0.1071,2.2657,0.0402,2.1981,0.0241,2.2202
+Lindavista,Deportivo 18 de Marzo,6,1,saliente,1.225,5580232,subterraneo,0,alta,1.0,0.0268,2.1664,0.0402,2.1429,0.0964,2.2032
+La Villa-Basílica,Deportivo 18 de Marzo,6,-1,entrante,0.72,5357024,subterraneo,0,alta,1.0,0.1028,1.4669,0.0386,1.4137,0.0231,1.4391
+Deportivo 18 de Marzo,La Villa-Basílica,6,1,saliente,0.72,5357024,subterraneo,0,alta,1.15,0.0257,1.4949,0.0386,1.4689,0.0925,1.5188
+Martín Carrera,La Villa-Basílica,6,-1,entrante,1.291,3599024,subterraneo,0,alta,1.15,0.0691,2.3393,0.0259,2.286,0.0155,2.3108
+La Villa-Basílica,Martín Carrera,6,1,saliente,1.291,3599024,subterraneo,0,alta,1.0,0.0173,2.2566,0.0259,2.2309,0.0622,2.28
+El Rosario,Aquiles Serdán,7,1,entrante,1.765,4689158,subterraneo,0,alta,1.15,0.09,3.0355,0.0337,2.9711,0.0202,2.9851
+Aquiles Serdán,El Rosario,7,-1,saliente,1.765,4689158,subterraneo,0,alta,1.0,0.0225,2.9315,0.0337,2.916,0.081,2.9728
+Aquiles Serdán,Camarones,7,1,entrante,1.552,6745064,subterraneo,0,alta,1.0,0.1295,2.6967,0.0485,2.6182,0.0291,2.6294
+Camarones,Aquiles Serdán,7,-1,saliente,1.552,6745064,subterraneo,0,alta,1.0,0.0324,2.6314,0.0485,2.6182,0.1165,2.6872
+Camarones,Refinería,7,1,entrante,1.102,8934428,subterraneo,0,alta,1.0,0.1715,2.0589,0.0643,1.9751,0.0386,1.9861
+Refinería,Camarones,7,-1,saliente,1.102,8934428,subterraneo,0,alta,1.0,0.0429,1.988,0.0643,1.9751,0.1543,2.048
+Refinería,Tacuba,7,1,entrante,1.445,10498711,subterraneo,0,alta,1.0,0.2015,2.5936,0.0756,2.4799,0.0453,2.4847
+Tacuba,Refinería,7,-1,saliente,1.445,10498711,subterraneo,0,alta,1.15,0.0504,2.5429,0.0756,2.5355,0.1814,2.6361
+San Joaquín,Tacuba,7,-1,entrante,1.583,28852362,subterraneo,0,alta,1.0,0.5538,3.1949,0.2077,2.7829,0.1246,2.7388
+Tacuba,San Joaquín,7,1,saliente,1.583,28852362,subterraneo,0,alta,1.15,0.1384,2.8064,0.2077,2.8426,0.4984,3.2032
+Polanco,San Joaquín,7,-1,entrante,1.313,24341358,subterraneo,0,alta,1.0,0.4672,2.6504,0.1752,2.3528,0.1051,2.3286
+San Joaquín,Polanco,7,1,saliente,1.313,24341358,subterraneo,0,alta,1.0,0.1168,2.336,0.1752,2.3528,0.4205,2.598
+Auditorio,Polanco,7,-1,entrante,0.962,17141284,subterraneo,0,alta,1.0,0.329,1.9622,0.1234,1.8003,0.074,1.7992
+Polanco,Auditorio,7,1,saliente,0.962,17141284,subterraneo,0,alta,1.0,0.0822,1.803,0.1234,1.8003,0.2961,1.9358
+Constituyentes,Auditorio,7,-1,entrante,1.58,16134637,subterraneo,0,alta,1.0,0.3097,2.8977,0.1161,2.705,0.0697,2.6955
+Auditorio,Constituyentes,7,1,saliente,1.58,16134637,subterraneo,0,alta,1.0,0.0774,2.7007,0.1161,2.705,0.2787,2.8669
+Tacubaya,Constituyentes,7,-1,entrante,1.155,13715581,subterraneo,0,alta,1.3,0.2632,2.3302,0.0987,2.1824,0.0592,2.1833
+Constituyentes,Tacubaya,7,1,saliente,1.155,13715581,subterraneo,0,alta,1.0,0.0658,2.0758,0.0987,2.0703,0.2369,2.1844
+San Pedro de los Pinos,Tacubaya,7,-1,entrante,1.234,12709512,subterraneo,0,alta,1.0,0.2439,2.3095,0.0915,2.1817,0.0549,2.1848
+Tacubaya,San Pedro de los Pinos,7,1,saliente,1.234,12709512,subterraneo,0,alta,1.3,0.061,2.2988,0.0915,2.2936,0.2195,2.4111
+San Antonio,San Pedro de los Pinos,7,-1,entrante,0.756,10805889,subterraneo,0,alta,1.0,0.2074,1.5631,0.0778,1.4779,0.0467,1.4897
+San Pedro de los Pinos,San Antonio,7,1,saliente,0.756,10805889,subterraneo,0,alta,1.0,0.0518,1.4915,0.0778,1.4779,0.1867,1.5515
+Mixcoac,San Antonio,7,-1,entrante,0.938,8889272,subterraneo,0,alta,1.15,0.1706,1.8722,0.064,1.7923,0.0384,1.8046
+San Antonio,Mixcoac,7,1,saliente,0.938,8889272,subterraneo,0,alta,1.0,0.0427,1.7511,0.064,1.7369,0.1535,1.8042
+Barranca del Muerto,Mixcoac,7,-1,entrante,1.626,5939137,subterraneo,0,alta,1.0,0.114,2.7941,0.0427,2.7215,0.0256,2.7337
+Mixcoac,Barranca del Muerto,7,1,saliente,1.626,5939137,subterraneo,0,alta,1.15,0.0285,2.7906,0.0427,2.7767,0.1026,2.8418
+Garibaldi/Lagunilla,Bellas Artes,8,1,entrante,0.784,2657244,subterraneo,0,alta,1.15,0.051,1.579,0.0191,1.5515,0.0115,1.5658
+Bellas Artes,Garibaldi/Lagunilla,8,-1,saliente,0.784,2657244,subterraneo,0,alta,1.15,0.0128,1.5662,0.0191,1.5515,0.0459,1.5771
+San Juan de Letrán,Bellas Artes,8,-1,entrante,0.606,52102557,subterraneo,0,alta,1.0,1.0,2.203,0.375,1.4208,0.225,1.339
+Bellas Artes,San Juan de Letrán,8,1,saliente,0.606,52102557,subterraneo,0,alta,1.15,0.25,1.415,0.375,1.4913,0.9,2.1861
+Salto del Agua,San Juan de Letrán,8,-1,entrante,0.442,48356153,subterraneo,0,alta,1.15,0.9281,1.9468,0.348,1.2144,0.2088,1.1437
+San Juan de Letrán,Salto del Agua,8,1,saliente,0.442,48356153,subterraneo,0,alta,1.0,0.232,1.095,0.348,1.146,0.8353,1.6624
+Doctores,Salto del Agua,8,-1,entrante,0.714,46107376,subterraneo,0,alta,1.0,0.8849,2.2074,0.3319,1.5562,0.1991,1.4873
+Salto del Agua,Doctores,8,1,saliente,0.714,46107376,subterraneo,0,alta,1.15,0.2212,1.5602,0.3319,1.6233,0.7964,2.2005
+Obrera,Doctores,8,-1,entrante,0.911,44411888,subterraneo,0,alta,1.0,0.8524,2.4991,0.3196,1.8512,0.1918,1.7783
+Doctores,Obrera,8,1,saliente,0.911,44411888,subterraneo,0,alta,1.0,0.2131,1.7916,0.3196,1.8512,0.7672,2.3701
+Chabacano,Obrera,8,-1,entrante,1.293,42494962,subterraneo,0,alta,1.3,0.8156,3.3554,0.3059,2.5584,0.1835,2.4615
+Obrera,Chabacano,8,1,saliente,1.293,42494962,subterraneo,0,alta,1.0,0.2039,2.3593,0.3059,2.4278,0.734,2.9687
+La Viga,Chabacano,8,-1,entrante,0.993,41660151,subterraneo,0,alta,1.0,0.7996,2.5585,0.2998,1.9617,0.1799,1.8936
+Chabacano,La Viga,8,1,saliente,0.993,41660151,subterraneo,0,alta,1.3,0.1999,2.0251,0.2998,2.0915,0.7196,2.665
+Santa Anita,La Viga,8,-1,entrante,0.783,40517622,subterraneo,0,alta,1.15,0.7777,2.2885,0.2916,1.6977,0.175,1.6358
+La Viga,Santa Anita,8,1,saliente,0.783,40517622,subterraneo,0,alta,1.0,0.1944,1.5882,0.2916,1.6333,0.6999,2.061
+Coyuya,Santa Anita,8,-1,entrante,1.118,39816674,subterraneo,0,alta,1.0,0.7642,2.718,0.2866,2.1426,0.1719,2.075
+Santa Anita,Coyuya,8,1,saliente,1.118,39816674,subterraneo,0,alta,1.15,0.191,2.1467,0.2866,2.2067,0.6878,2.7132
+Iztacalco,Coyuya,8,-1,entrante,1.143,35569210,subterraneo,0,alta,1.0,0.6827,2.6408,0.256,2.1563,0.1536,2.1004
+Coyuya,Iztacalco,8,1,saliente,1.143,35569210,subterraneo,0,alta,1.0,0.1707,2.1114,0.256,2.1563,0.6144,2.548
+Apatlaco,Iztacalco,8,-1,entrante,1.06,32925807,subterraneo,0,alta,1.0,0.6319,2.4339,0.237,2.016,0.1422,1.9704
+Iztacalco,Apatlaco,8,1,saliente,1.06,32925807,subterraneo,0,alta,1.0,0.158,1.9799,0.237,2.016,0.5687,2.3543
+Aculco,Apatlaco,8,-1,entrante,0.684,31004181,subterraneo,0,alta,1.0,0.5951,1.7697,0.2231,1.439,0.1339,1.4105
+Apatlaco,Aculco,8,1,saliente,0.684,31004181,subterraneo,0,alta,1.0,0.1488,1.4172,0.2231,1.439,0.5356,1.7058
+Escuadrón 201,Aculco,8,-1,entrante,0.939,29620493,subterraneo,0,alta,1.0,0.5685,2.1566,0.2132,1.8171,0.1279,1.7838
+Aculco,Escuadrón 201,8,1,saliente,0.939,29620493,subterraneo,0,alta,1.0,0.1421,1.7914,0.2132,1.8171,0.5117,2.0925
+Atlalilco,Escuadrón 201,8,-1,entrante,1.888,26314220,subterraneo,0,alta,1.15,0.505,3.6953,0.1894,3.2809,0.1136,3.2272
+Escuadrón 201,Atlalilco,8,1,saliente,1.888,26314220,subterraneo,0,alta,1.0,0.1263,3.1815,0.1894,3.222,0.4545,3.5426
+Iztapalapa,Atlalilco,8,-1,entrante,0.882,24038666,superficie,1,media,1.0,0.4614,1.9489,0.173,1.7073,0.1038,1.6881
+Atlalilco,Iztapalapa,8,1,saliente,0.882,24038666,superficie,1,media,1.15,0.1153,1.7501,0.173,1.7656,0.4152,1.9787
+Cerro de la Estrella,Iztapalapa,8,-1,entrante,0.867,22295859,superficie,1,media,1.0,0.4279,1.8929,0.1605,1.678,0.0963,1.6627
+Iztapalapa,Cerro de la Estrella,8,1,saliente,0.867,22295859,superficie,1,media,1.0,0.107,1.6676,0.1605,1.678,0.3851,1.8541
+UAM-I,Cerro de la Estrella,8,-1,entrante,1.285,20524199,superficie,1,media,1.0,0.3939,2.5178,0.1477,2.2903,0.0886,2.2697
+Cerro de la Estrella,UAM-I,8,1,saliente,1.285,20524199,superficie,1,media,1.0,0.0985,2.2755,0.1477,2.2903,0.3545,2.4781
+Constitución de 1917,UAM-I,8,-1,entrante,1.287,16764006,superficie,1,media,1.0,0.3218,2.4499,0.1207,2.2755,0.0724,2.2632
+UAM-I,Constitución de 1917,8,1,saliente,1.287,16764006,superficie,1,media,1.0,0.0804,2.2678,0.1207,2.2755,0.2896,2.4207
+Tacubaya,Patriotismo,9,1,entrante,1.283,7887670,subterraneo,0,alta,1.3,0.1514,2.4348,0.0568,2.3454,0.0341,2.3603
+Patriotismo,Tacubaya,9,-1,saliente,1.283,7887670,subterraneo,0,alta,1.0,0.0378,2.252,0.0568,2.2347,0.1362,2.3097
+Patriotismo,Chilpancingo,9,1,entrante,1.105,10584771,subterraneo,0,alta,1.0,0.2032,2.0898,0.0762,1.9864,0.0457,1.9989
+Chilpancingo,Patriotismo,9,-1,saliente,1.105,10584771,subterraneo,0,alta,1.0,0.0508,2.0013,0.0762,1.9864,0.1828,2.076
+Chilpancingo,Centro Médico,9,1,entrante,1.302,16796795,subterraneo,0,alta,1.0,0.3224,2.4869,0.1209,2.3004,0.0725,2.2983
+Centro Médico,Chilpancingo,9,-1,saliente,1.302,16796795,subterraneo,0,alta,1.15,0.0806,2.3587,0.1209,2.357,0.2901,2.5217
+Centro Médico,Lázaro Cárdenas,9,1,entrante,1.209,19110010,subterraneo,0,alta,1.15,0.3668,2.4547,0.1375,2.231,0.0825,2.2243
+Lázaro Cárdenas,Centro Médico,9,-1,saliente,1.209,19110010,subterraneo,0,alta,1.0,0.0917,2.1737,0.1375,2.1739,0.3301,2.3503
+Lázaro Cárdenas,Chabacano,9,1,entrante,1.15,21082763,subterraneo,0,alta,1.0,0.4046,2.3299,0.1517,2.0955,0.091,2.0871
+Chabacano,Lázaro Cárdenas,9,-1,saliente,1.15,21082763,subterraneo,0,alta,1.3,0.1012,2.2049,0.1517,2.2106,0.3642,2.4296
+Jamaica,Chabacano,9,-1,entrante,1.181,20240436,subterraneo,0,alta,1.15,0.3885,2.434,0.1457,2.195,0.0874,2.1862
+Chabacano,Jamaica,9,1,saliente,1.181,20240436,subterraneo,0,alta,1.3,0.0971,2.2479,0.1457,2.2523,0.3496,2.4619
+Mixiuhca,Jamaica,9,-1,entrante,1.092,18359868,subterraneo,0,alta,1.0,0.3524,2.1892,0.1321,1.9978,0.0793,1.9963
+Jamaica,Mixiuhca,9,1,saliente,1.092,18359868,subterraneo,0,alta,1.15,0.0881,2.0567,0.1321,2.0547,0.3171,2.2243
+Velódromo,Mixiuhca,9,-1,entrante,0.971,14919781,elevado,1,alta,1.0,0.2864,1.9473,0.1074,1.8063,0.0644,1.8133
+Mixiuhca,Velódromo,9,1,saliente,0.971,14919781,elevado,1,alta,1.0,0.0716,1.8165,0.1074,1.8063,0.2577,1.926
+Ciudad Deportiva,Velódromo,9,-1,entrante,1.26,13543627,elevado,1,alta,1.0,0.2599,2.3673,0.0975,2.2243,0.0585,2.2296
+Velódromo,Ciudad Deportiva,9,1,saliente,1.26,13543627,elevado,1,alta,1.0,0.065,2.2331,0.0975,2.2243,0.2339,2.3462
+Puebla,Ciudad Deportiva,9,-1,entrante,0.95,12379234,elevado,1,alta,1.0,0.2376,1.8799,0.0891,1.7667,0.0535,1.7781
+Ciudad Deportiva,Puebla,9,1,saliente,0.95,12379234,elevado,1,alta,1.0,0.0594,1.7806,0.0891,1.7667,0.2138,1.864
+Pantitlán,Puebla,9,-1,entrante,1.53,8103311,elevado,1,alta,1.45,0.1555,2.8622,0.0583,2.7597,0.035,2.7719
+Puebla,Pantitlán,9,1,saliente,1.53,8103311,elevado,1,alta,1.0,0.0389,2.6088,0.0583,2.5936,0.14,2.6773
+Agrícola Oriental,Pantitlán,A,-1,entrante,1.559,33965267,subterraneo,0,alta,1.0,0.6519,3.3101,0.2445,2.7821,0.1467,2.7329
+Pantitlán,Agrícola Oriental,A,1,saliente,1.559,33965267,subterraneo,0,alta,1.45,0.163,2.9195,0.2445,2.9668,0.5867,3.4932
+Canal de San Juan,Agrícola Oriental,A,-1,entrante,1.243,32150840,superficie,1,alta,1.0,0.6171,2.7372,0.2314,2.2927,0.1388,2.2598
+Agrícola Oriental,Canal de San Juan,A,1,saliente,1.243,32150840,superficie,1,alta,1.0,0.1543,2.27,0.2314,2.2927,0.5554,2.6568
+Tepalcates,Canal de San Juan,A,-1,entrante,1.606,30201252,superficie,1,alta,1.0,0.5797,3.2815,0.2174,2.8286,0.1304,2.7899
+Canal de San Juan,Tepalcates,A,1,saliente,1.606,30201252,superficie,1,alta,1.0,0.1449,2.8011,0.2174,2.8286,0.5217,3.2014
+Guelatao,Tepalcates,A,-1,entrante,1.311,26100450,superficie,1,alta,1.0,0.5009,2.6998,0.1879,2.3617,0.1127,2.3433
+Tepalcates,Guelatao,A,1,saliente,1.311,26100450,superficie,1,alta,1.0,0.1252,2.3513,0.1879,2.3617,0.4508,2.6413
+Peñón Viejo,Guelatao,A,-1,entrante,2.356,22858187,superficie,1,alta,1.0,0.4387,4.2843,0.1645,3.899,0.0987,3.8643
+Guelatao,Peñón Viejo,A,1,saliente,2.356,22858187,superficie,1,alta,1.0,0.1097,3.8752,0.1645,3.899,0.3948,4.2206
+Acatitla,Peñón Viejo,A,-1,entrante,1.529,20750286,superficie,1,alta,1.0,0.3983,2.9264,0.1493,2.6572,0.0896,2.6474
+Peñón Viejo,Acatitla,A,1,saliente,1.529,20750286,superficie,1,alta,1.0,0.0996,2.6543,0.1493,2.6572,0.3584,2.8826
+Santa Marta,Acatitla,A,-1,entrante,1.25,18214248,superficie,1,alta,1.0,0.3496,2.4397,0.1311,2.2318,0.0787,2.2337
+Acatitla,Santa Marta,A,1,saliente,1.25,18214248,superficie,1,alta,1.0,0.0874,2.2387,0.1311,2.2318,0.3146,2.4071
+Los Reyes,Santa Marta,A,-1,entrante,1.933,11070727,superficie,1,alta,1.0,0.2125,3.3496,0.0797,3.1961,0.0478,3.2044
+Santa Marta,Los Reyes,A,1,saliente,1.933,11070727,superficie,1,alta,1.0,0.0531,3.2085,0.0797,3.1961,0.1912,3.3286
+La Paz,Los Reyes,A,-1,entrante,2.106,7475010,superficie,1,alta,1.0,0.1435,3.5399,0.0538,3.4262,0.0323,3.4419
+Los Reyes,La Paz,A,1,saliente,2.106,7475010,superficie,1,alta,1.0,0.0359,3.4448,0.0538,3.4262,0.1291,3.5262
+Buenavista,Guerrero,B,1,entrante,0.671,8415849,subterraneo,0,alta,1.0,0.1615,1.4018,0.0606,1.3462,0.0363,1.3537
+Guerrero,Buenavista,B,-1,saliente,0.671,8415849,subterraneo,0,alta,1.15,0.0404,1.41,0.0606,1.4016,0.1454,1.4516
+Guerrero,Garibaldi/Lagunilla,B,1,entrante,0.907,9466760,subterraneo,0,alta,1.15,0.1817,1.8228,0.0681,1.7471,0.0409,1.7508
+Garibaldi/Lagunilla,Guerrero,B,-1,saliente,0.907,9466760,subterraneo,0,alta,1.15,0.0454,1.7526,0.0681,1.7471,0.1635,1.8117
+Lagunilla,Garibaldi/Lagunilla,B,-1,entrante,0.624,49177426,subterraneo,0,alta,1.0,0.9439,2.1405,0.3539,1.4326,0.2124,1.3572
+Garibaldi/Lagunilla,Lagunilla,B,1,saliente,0.624,49177426,subterraneo,0,alta,1.15,0.236,1.4314,0.3539,1.5014,0.8495,2.1297
+Tepito,Lagunilla,B,-1,entrante,0.761,46183935,subterraneo,0,alta,1.0,0.8864,2.2897,0.3324,1.6289,0.1994,1.5559
+Lagunilla,Tepito,B,1,saliente,0.761,46183935,subterraneo,0,alta,1.0,0.2216,1.5688,0.3324,1.6289,0.7978,2.1561
+Morelos,Tepito,B,-1,entrante,0.648,43141559,subterraneo,0,alta,1.15,0.828,2.1359,0.3105,1.5043,0.1863,1.4385
+Tepito,Morelos,B,1,saliente,0.648,43141559,subterraneo,0,alta,1.0,0.207,1.3905,0.3105,1.4387,0.7452,1.8908
+San Lázaro,Morelos,B,-1,entrante,1.446,42380834,elevado,1,alta,1.15,0.8134,3.4842,0.305,2.7271,0.183,2.6289
+Morelos,San Lázaro,B,1,saliente,1.446,42380834,elevado,1,alta,1.15,0.2034,2.646,0.305,2.7271,0.7321,3.3362
+Ricardo Flores Magón,San Lázaro,B,-1,entrante,1.057,39991638,elevado,1,alta,1.0,0.7676,2.6172,0.2878,2.0498,0.1727,1.9825
+San Lázaro,Ricardo Flores Magón,B,1,saliente,1.057,39991638,elevado,1,alta,1.15,0.1919,2.0539,0.2878,2.1139,0.6908,2.6136
+Romero Rubio,Ricardo Flores Magón,B,-1,entrante,1.058,39070520,elevado,1,alta,1.0,0.7499,2.5926,0.2812,2.0461,0.1687,1.9815
+Ricardo Flores Magón,Romero Rubio,B,1,saliente,1.058,39070520,elevado,1,alta,1.0,0.1875,1.9935,0.2812,2.0461,0.6749,2.4859
+Oceanía,Romero Rubio,B,-1,entrante,0.959,36667643,elevado,1,alta,1.15,0.7038,2.4691,0.2639,1.9445,0.1583,1.8858
+Romero Rubio,Oceanía,B,1,saliente,0.959,36667643,elevado,1,alta,1.0,0.1759,1.8384,0.2639,1.8819,0.6334,2.2665
+Deportivo Oceanía,Oceanía,B,-1,entrante,1.013,35387396,superficie,1,alta,1.0,0.6792,2.4166,0.2547,1.9573,0.1528,1.905
+Oceanía,Deportivo Oceanía,B,1,saliente,1.013,35387396,superficie,1,alta,1.15,0.1698,1.9733,0.2547,2.0194,0.6113,2.4238
+Bosque de Aragón,Deportivo Oceanía,B,-1,entrante,1.315,33385043,superficie,1,alta,1.0,0.6408,2.866,0.2403,2.4042,0.1442,2.3469
+Deportivo Oceanía,Bosque de Aragón,B,1,saliente,1.315,33385043,superficie,1,alta,1.0,0.1602,2.358,0.2403,2.4042,0.5767,2.7787
+Villa de Aragón,Bosque de Aragón,B,-1,entrante,0.934,32496947,superficie,1,alta,1.0,0.6237,2.213,0.2339,1.8228,0.1403,1.781
+Bosque de Aragón,Villa de Aragón,B,1,saliente,0.934,32496947,superficie,1,alta,1.0,0.1559,1.7895,0.2339,1.8228,0.5613,2.138
+Nezahualcóyotl,Villa de Aragón,B,-1,entrante,1.485,30328223,superficie,1,alta,1.0,0.5821,3.064,0.2183,2.6426,0.131,2.5889
+Villa de Aragón,Nezahualcóyotl,B,1,saliente,1.485,30328223,superficie,1,alta,1.0,0.1455,2.5996,0.2183,2.6426,0.5239,2.986
+Impulsora,Nezahualcóyotl,B,-1,entrante,1.543,27045362,superficie,1,alta,1.0,0.5191,3.0733,0.1947,2.7098,0.1168,2.6641
+Nezahualcóyotl,Impulsora,B,1,saliente,1.543,27045362,superficie,1,alta,1.0,0.1298,2.6736,0.1947,2.7098,0.4672,3.0072
+Río de los Remedios,Impulsora,B,-1,entrante,0.586,23527252,superficie,1,alta,1.0,0.4516,1.4666,0.1693,1.264,0.1016,1.2514
+Impulsora,Río de los Remedios,B,1,saliente,0.586,23527252,superficie,1,alta,1.0,0.1129,1.2555,0.1693,1.264,0.4064,1.4287
+Múzquiz,Río de los Remedios,B,-1,entrante,1.305,20912679,superficie,1,alta,1.0,0.4014,2.5549,0.1505,2.3215,0.0903,2.2978
+Río de los Remedios,Múzquiz,B,1,saliente,1.305,20912679,superficie,1,alta,1.0,0.1003,2.3039,0.1505,2.3215,0.3612,2.5138
+Ecatepec,Múzquiz,B,-1,entrante,1.635,16663679,superficie,1,alta,1.0,0.3198,2.9829,0.1199,2.7867,0.072,2.7669
+Múzquiz,Ecatepec,B,1,saliente,1.635,16663679,superficie,1,alta,1.0,0.08,2.7725,0.1199,2.7867,0.2878,2.95
+Olímpica,Ecatepec,B,-1,entrante,0.746,12910616,superficie,1,alta,1.0,0.2478,1.5622,0.0929,1.4672,0.0558,1.4683
+Ecatepec,Olímpica,B,1,saliente,0.746,12910616,superficie,1,alta,1.0,0.0619,1.4704,0.0929,1.4672,0.223,1.547
+Plaza Aragón,Olímpica,B,-1,entrante,0.859,10426252,superficie,1,alta,1.0,0.2001,1.7033,0.075,1.6247,0.045,1.6279
+Olímpica,Plaza Aragón,B,1,saliente,0.859,10426252,superficie,1,alta,1.0,0.05,1.6297,0.075,1.6247,0.1801,1.6916
+Ciudad Azteca,Plaza Aragón,B,-1,entrante,0.724,7611976,superficie,1,alta,1.0,0.1461,1.4731,0.0548,1.4211,0.0329,1.429
+Plaza Aragón,Ciudad Azteca,B,1,saliente,0.724,7611976,superficie,1,alta,1.0,0.0365,1.4301,0.0548,1.4211,0.1315,1.4664
+Mixcoac,Insurgentes Sur,12,1,entrante,0.801,2590355,subterraneo,0,alta,1.15,0.0497,1.602,0.0186,1.5755,0.0112,1.589
+Insurgentes Sur,Mixcoac,12,-1,saliente,0.801,2590355,subterraneo,0,alta,1.0,0.0124,1.5344,0.0186,1.5205,0.0447,1.545
+Insurgentes Sur,Hospital 20 de Noviembre,12,1,entrante,0.875,8338036,subterraneo,0,alta,1.0,0.16,1.7052,0.06,1.642,0.036,1.6486
+Hospital 20 de Noviembre,Insurgentes Sur,12,-1,saliente,0.875,8338036,subterraneo,0,alta,1.0,0.04,1.6501,0.06,1.642,0.144,1.6966
+Hospital 20 de Noviembre,Zapata,12,1,entrante,0.6,10039442,subterraneo,0,alta,1.0,0.1927,1.3121,0.0723,1.2471,0.0434,1.2542
+Zapata,Hospital 20 de Noviembre,12,-1,saliente,0.6,10039442,subterraneo,0,alta,1.15,0.0482,1.3108,0.0723,1.3026,0.1734,1.3611
+Parque de los Venados,Zapata,12,-1,entrante,0.713,47151577,subterraneo,0,alta,1.0,0.905,2.236,0.3394,1.5601,0.2036,1.4872
+Zapata,Parque de los Venados,12,1,saliente,0.713,47151577,subterraneo,0,alta,1.15,0.2262,1.5608,0.3394,1.6277,0.8145,2.2268
+Eje Central,Parque de los Venados,12,-1,entrante,1.43,45399908,subterraneo,0,alta,1.0,0.8714,3.4311,0.3268,2.6587,0.1961,2.5576
+Parque de los Venados,Eje Central,12,1,saliente,1.43,45399908,subterraneo,0,alta,1.0,0.2178,2.5753,0.3268,2.6587,0.7842,3.2808
+Ermita,Eje Central,12,-1,entrante,1.045,43381540,subterraneo,0,alta,1.15,0.8326,2.8296,0.3122,2.1172,0.1873,2.0338
+Eje Central,Ermita,12,1,saliente,1.045,43381540,subterraneo,0,alta,1.0,0.2082,1.9887,0.3122,2.0515,0.7494,2.5707
+Mexicaltzingo,Ermita,12,-1,entrante,1.955,41898659,subterraneo,0,alta,1.0,0.8042,4.215,0.3016,3.4407,0.1809,3.3296
+Ermita,Mexicaltzingo,12,1,saliente,1.955,41898659,subterraneo,0,alta,1.15,0.201,3.4087,0.3016,3.5057,0.7237,4.1813
+Atlalilco,Mexicaltzingo,12,-1,entrante,2.072,39245882,subterraneo,0,alta,1.15,0.7532,4.4373,0.2825,3.6619,0.1695,3.551
+Mexicaltzingo,Atlalilco,12,1,saliente,2.072,39245882,subterraneo,0,alta,1.0,0.1883,3.5118,0.2825,3.5981,0.6779,4.1851
+Culhuacán,Atlalilco,12,-1,entrante,1.821,37146847,elevado,1,alta,1.0,0.713,3.8243,0.2674,3.1983,0.1604,3.111
+Atlalilco,Culhuacán,12,1,saliente,1.821,37146847,elevado,1,alta,1.15,0.1782,3.1855,0.2674,3.2612,0.6417,3.8074
+San Andrés Tomatlán,Culhuacán,12,-1,entrante,1.14,34324142,elevado,1,alta,1.0,0.6588,2.6015,0.247,2.1445,0.1482,2.0914
+Culhuacán,San Andrés Tomatlán,12,1,saliente,1.14,34324142,elevado,1,alta,1.0,0.1647,2.1019,0.247,2.1445,0.5929,2.5142
+Lomas Estrella,San Andrés Tomatlán,12,-1,entrante,1.21,32521192,elevado,1,alta,1.0,0.6242,2.6704,0.2341,2.2405,0.1404,2.1901
+San Andrés Tomatlán,Lomas Estrella,12,1,saliente,1.21,32521192,elevado,1,alta,1.0,0.156,2.2003,0.2341,2.2405,0.5618,2.5892
+Calle 11,Lomas Estrella,12,-1,entrante,1.056,30844357,elevado,1,alta,1.0,0.592,2.3752,0.222,1.9991,0.1332,1.9582
+Lomas Estrella,Calle 11,12,1,saliente,1.056,30844357,elevado,1,alta,1.0,0.148,1.9669,0.222,1.9991,0.5328,2.3041
+Periférico Oriente,Calle 11,12,-1,entrante,1.261,28671583,elevado,1,alta,1.0,0.5503,2.6577,0.2064,2.2962,0.1238,2.2548
+Calle 11,Periférico Oriente,12,1,saliente,1.261,28671583,elevado,1,alta,1.0,0.1376,2.2637,0.2064,2.2962,0.4953,2.5908
+Tezonco,Periférico Oriente,12,-1,entrante,1.695,23097748,elevado,1,alta,1.0,0.4433,3.2203,0.1662,2.9129,0.0997,2.8755
+Periférico Oriente,Tezonco,12,1,saliente,1.695,23097748,elevado,1,alta,1.0,0.1108,2.8839,0.1662,2.9129,0.399,3.1661
+Olivos,Tezonco,12,-1,entrante,0.64,19331276,elevado,1,alta,1.0,0.371,1.4864,0.1391,1.3309,0.0835,1.3249
+Tezonco,Olivos,12,1,saliente,0.64,19331276,elevado,1,alta,1.0,0.0928,1.3282,0.1391,1.3309,0.3339,1.4588
+Nopalera,Olivos,12,-1,entrante,1.51,16679182,elevado,1,alta,1.0,0.3201,2.7913,0.12,2.6031,0.072,2.5862
+Olivos,Nopalera,12,1,saliente,1.51,16679182,elevado,1,alta,1.0,0.08,2.5914,0.12,2.6031,0.2881,2.7598
+Zapotitlán,Nopalera,12,-1,entrante,1.426,12643518,elevado,1,alta,1.0,0.2427,2.5903,0.091,2.4602,0.0546,2.4535
+Nopalera,Zapotitlán,12,1,saliente,1.426,12643518,elevado,1,alta,1.0,0.0607,2.4571,0.091,2.4602,0.2184,2.5698
+Tlaltenco,Zapotitlán,12,-1,entrante,1.265,10481337,elevado,1,alta,1.0,0.2012,2.3141,0.0754,2.216,0.0453,2.2155
+Zapotitlán,Tlaltenco,12,1,saliente,1.265,10481337,elevado,1,alta,1.0,0.0503,2.2181,0.0754,2.216,0.1811,2.2994
+Tláhuac,Tlaltenco,12,-1,entrante,1.448,9604792,superficie,1,alta,1.0,0.1843,2.5752,0.0691,2.4784,0.0415,2.4777
+Tlaltenco,Tláhuac,12,1,saliente,1.448,9604792,superficie,1,alta,1.0,0.0461,2.4804,0.0691,2.4784,0.1659,2.561
